@@ -1,0 +1,100 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row mb-4">
+        <div class="col-12">
+            <h2><i class="fas fa-list-ul"></i> Revisión Detallada - Evaluación #{{ evaluacion.id_evaluacion }}</h2>
+            <p class="text-muted">
+                Resultado:
+                {% if evaluacion.aprobado %}
+                <span class="badge bg-success">APROBADO - {{ '%.1f' | format(evaluacion.porcentaje) }}%</span>
+                {% else %}
+                <span class="badge bg-danger">REPROBADO - {{ '%.1f' | format(evaluacion.porcentaje) }}%</span>
+                {% endif %}
+            </p>
+        </div>
+    </div>
+
+    {% for pregunta in preguntas %}
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header {% if pregunta.es_correcta %}bg-success{% else %}bg-danger{% endif %} text-white">
+            <strong>Pregunta {{ pregunta.numero }} - {{ pregunta.dominio }}</strong>
+            <span class="float-end">
+                {% if pregunta.es_correcta %}
+                <i class="fas fa-check-circle"></i> CORRECTA
+                {% else %}
+                <i class="fas fa-times-circle"></i> INCORRECTA
+                {% endif %}
+            </span>
+        </div>
+        <div class="card-body">
+            <h6 class="mb-3">{{ pregunta.pregunta }}</h6>
+
+            <div class="row">
+                <div class="col-md-6">
+                    <ul class="list-unstyled">
+                        <li class="mb-2 {% if pregunta.respuesta_correcta == 'A' %}text-success fw-bold{% endif %}">
+                            <strong>A)</strong> {{ pregunta.opcion_a }}
+                            {% if pregunta.respuesta_correcta == 'A' %}<i class="fas fa-check text-success"></i>{% endif
+                            %}
+                        </li>
+                        <li class="mb-2 {% if pregunta.respuesta_correcta == 'B' %}text-success fw-bold{% endif %}">
+                            <strong>B)</strong> {{ pregunta.opcion_b }}
+                            {% if pregunta.respuesta_correcta == 'B' %}<i class="fas fa-check text-success"></i>{% endif
+                            %}
+                        </li>
+                        <li class="mb-2 {% if pregunta.respuesta_correcta == 'C' %}text-success fw-bold{% endif %}">
+                            <strong>C)</strong> {{ pregunta.opcion_c }}
+                            {% if pregunta.respuesta_correcta == 'C' %}<i class="fas fa-check text-success"></i>{% endif
+                            %}
+                        </li>
+                        <li class="mb-2 {% if pregunta.respuesta_correcta == 'D' %}text-success fw-bold{% endif %}">
+                            <strong>D)</strong> {{ pregunta.opcion_d }}
+                            {% if pregunta.respuesta_correcta == 'D' %}<i class="fas fa-check text-success"></i>{% endif
+                            %}
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-md-6">
+                    <div class="alert {% if pregunta.es_correcta %}alert-success{% else %}alert-danger{% endif %}">
+                        <strong>Tu respuesta:</strong> {{ pregunta.respuesta_usuario or 'No respondida' }}
+                        {% if not pregunta.es_correcta %}
+                        <br><strong>Correcta:</strong> {{ pregunta.respuesta_correcta }}
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <div class="alert alert-info mt-3">
+                <h6><i class="fas fa-lightbulb"></i> Retroalimentación Técnica</h6>
+                {% if pregunta['retro_' + pregunta.respuesta_correcta.lower()] %}
+                <p class="mb-2"><strong>Opción {{ pregunta.respuesta_correcta }} (Correcta):</strong></p>
+                <p>{{ pregunta['retro_' + pregunta.respuesta_correcta.lower()] }}</p>
+                {% endif %}
+
+                {% if not pregunta.es_correcta and pregunta.respuesta_usuario %}
+                <p class="mb-2"><strong>Opción {{ pregunta.respuesta_usuario }} (Tu respuesta - Incorrecta):</strong>
+                </p>
+                <p>{{ pregunta['retro_' + pregunta.respuesta_usuario.lower()] }}</p>
+                {% endif %}
+
+                {% if pregunta.referencia %}
+                <p class="mb-0"><small class="text-muted"><i class="fas fa-book"></i> <em>{{ pregunta.referencia
+                            }}</em></small></p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% endfor %}
+
+    <div class="text-center mt-4">
+        <a href="{{ url_for('evaluacion.resultado', id=evaluacion.id_evaluacion) }}" class="btn btn-primary">
+            <i class="fas fa-arrow-left"></i> Volver a Resultados
+        </a>
+        <a href="{{ url_for('evaluacion.dashboard') }}" class="btn btn-secondary">
+            <i class="fas fa-home"></i> Dashboard
+        </a>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,22 @@
+/* Estilos principales ISO 27001 Portal */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+main {
+    flex: 1;
+}
+.hero-section {
+    background: linear-gradient(135deg, #0d47a1 0%, #1976d2 100%);
+}
+.card {
+    border: none;
+    border-radius: 10px;
+}
+.btn {
+    border-radius: 5px;
+}
+footer {
+    margin-top: auto;
+}

@@ -1,0 +1,72 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow border-0">
+                <div class="card-header {% if es_foundation %}text-white{% else %}bg-primary text-white{% endif %} py-3"
+                     {% if es_foundation %}style="background: linear-gradient(135deg, #0b1b3a 0%, #1d5ca8 100%);"{% endif %}>
+                    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+                        <h3 class="mb-0">
+                            <i class="fas {% if es_foundation %}fa-layer-group{% else %}fa-clipboard-check{% endif %} me-2"></i>
+                            {% if es_foundation %}Nueva Evaluación — ISO 27001 Foundation (I27001F™){% else %}Nueva Evaluación — ISO 27001 Auditor Líder{% endif %}
+                        </h3>
+                        <span class="badge bg-light text-dark">{{ total_preguntas }} preguntas</span>
+                    </div>
+                </div>
+                <div class="card-body p-4 p-md-5">
+                    <!-- Selector rápido de modalidad -->
+                    <div class="btn-group w-100 mb-4" role="group">
+                        <a href="{{ url_for('evaluacion.nueva_evaluacion', modalidad='foundation') }}"
+                           class="btn {% if es_foundation %}btn-primary fw-bold{% else %}btn-outline-primary{% endif %}">
+                            <i class="fas fa-layer-group me-1"></i> Foundation (40 preg. / 60 min)
+                        </a>
+                        <a href="{{ url_for('evaluacion.nueva_evaluacion', modalidad='lead_auditor') }}"
+                           class="btn {% if not es_foundation %}btn-primary fw-bold{% else %}btn-outline-primary{% endif %}">
+                            <i class="fas fa-user-shield me-1"></i> Auditor Líder (100 preg. / 120 min)
+                        </a>
+                    </div>
+
+                    <h4 class="mb-3">Instrucciones de la Evaluación</h4>
+                    <ul class="list-unstyled">
+                        <li class="mb-3"><i class="fas fa-check-circle text-success me-2"></i>
+                            <strong>{{ total_preguntas }} preguntas</strong> de opción múltiple seleccionadas dinámicamente (de {{ banco_disponible }} activas en el banco)
+                        </li>
+                        <li class="mb-3"><i class="fas fa-clock text-warning me-2"></i>
+                            <strong>{{ tiempo_minutos }} minutos</strong> de duración cronometrada
+                        </li>
+                        <li class="mb-3"><i class="fas fa-trophy text-primary me-2"></i>
+                            <strong>≥ {{ porcentaje_aprobacion }}%</strong> para aprobar
+                        </li>
+                        <li class="mb-3"><i class="fas fa-bullseye text-info me-2"></i>
+                            {% if es_foundation %}
+                            <strong>Enfoque Foundation (I27001F™):</strong> Fundamentos SGSI, Cláusulas 4–10 y controles del Anexo A (sin casos extensos de Auditor Líder ni preguntas avanzadas de ISO 19011).
+                            {% else %}
+                            <strong>Enfoque Auditor Líder:</strong> Cobertura integral de ISO 27001:2022, casos de estudio prácticos y directrices de auditoría ISO 19011.
+                            {% endif %}
+                        </li>
+                        <li class="mb-3"><i class="fas fa-save text-secondary me-2"></i>
+                            Tus respuestas se guardan automáticamente en cada selección
+                        </li>
+                    </ul>
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle me-1"></i>
+                        Una vez iniciada, el temporizador comenzará inmediatamente.
+                    </div>
+                    <form method="POST" class="mt-4">
+                        <input type="hidden" name="modalidad" value="{{ modalidad }}">
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg fw-bold">
+                                <i class="fas fa-play-circle me-1"></i> Comenzar Evaluación {% if es_foundation %}Foundation{% else %}Auditor Líder{% endif %}
+                            </button>
+                            <a href="{{ url_for('evaluacion.dashboard') }}" class="btn btn-outline-secondary">
+                                <i class="fas fa-arrow-left me-1"></i> Volver al Dashboard
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,326 @@
+{% extends "base.html" %}
+
+{% block extra_css %}
+<style>
+    .slide-stage {
+        aspect-ratio: 16 / 9;
+        background: #f8fafc;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18);
+        border: 1px solid #cbd5e1;
+        display: flex;
+        flex-direction: column;
+    }
+    .slide-cover-left {
+        background: linear-gradient(135deg, #0f172a 0%, #172554 100%);
+        color: #fff;
+    }
+    .slide-cover-right {
+        background: #0f766e;
+        color: #fff;
+        border-left: 5px solid #f5d080;
+    }
+    .slide-topbar {
+        background: #0f172a;
+        color: #fff;
+        border-bottom: 4px solid #0f766e;
+    }
+    .trainer-panel {
+        background: #fffbeb;
+        border: 2px solid #d97706;
+        border-radius: 12px;
+    }
+    .thumb-btn {
+        min-width: 130px;
+        text-align: left;
+        font-size: 0.78rem;
+        border-radius: 8px;
+    }
+    .thumb-btn.active-thumb {
+        border: 2px solid #0f766e !important;
+        background-color: #ecfdf5 !important;
+        font-weight: 600;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid my-3 px-3 px-lg-4">
+    <!-- Barra de Control Superior -->
+    <div class="bg-white p-3 rounded shadow-sm mb-3 d-flex flex-wrap justify-content-between align-items-center gap-2 border">
+        <div class="d-flex align-items-center flex-wrap gap-2">
+            <a href="{{ url_for('capacitacion.index') }}#diapositivas-la" class="btn btn-outline-secondary btn-sm">
+                <i class="fas fa-arrow-left me-1"></i> Paquetes Auditor Líder
+            </a>
+            <span class="badge bg-success">Paquete {{ deck.paquete_num }} · {{ deck.modulo_num }}</span>
+            <strong class="text-dark">{{ deck.titulo }}</strong>
+            <span class="badge bg-light text-secondary border"><i class="fas fa-clock me-1"></i>{{ deck.duracion_total }}</span>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <button type="button" class="btn btn-outline-warning text-dark btn-sm fw-bold" id="btn-toggle-guide">
+                <i class="fas fa-chalkboard-teacher me-1"></i> Ocultar/Ver Guía Capacitador (N)
+            </button>
+            <button type="button" class="btn btn-outline-dark btn-sm" id="btn-fullscreen">
+                <i class="fas fa-expand me-1"></i> Pantalla Completa (F)
+            </button>
+            <a href="{{ url_for('capacitacion.descargar_la_diapositivas', modulo_id=modulo_id, formato='pptx') }}" class="btn btn-warning btn-sm fw-bold text-dark">
+                <i class="fas fa-file-powerpoint me-1"></i> Descargar PPTX
+            </a>
+            <div class="btn-group">
+                <a href="{{ url_for('capacitacion.descargar_la_diapositivas', modulo_id=modulo_id, formato='pdf', guia=1) }}" class="btn btn-danger btn-sm fw-bold">
+                    <i class="fas fa-file-pdf me-1"></i> PDF + Guía
+                </a>
+                <button type="button" class="btn btn-danger btn-sm dropdown-toggle dropdown-toggle-split" data-bs-toggle="dropdown"></button>
+                <ul class="dropdown-menu dropdown-menu-end">
+                    <li><a class="dropdown-item" href="{{ url_for('capacitacion.descargar_la_diapositivas', modulo_id=modulo_id, formato='pdf', guia=1) }}"><i class="fas fa-chalkboard-teacher me-1 text-warning"></i> PDF con Guía del Capacitador</a></li>
+                    <li><a class="dropdown-item" href="{{ url_for('capacitacion.descargar_la_diapositivas', modulo_id=modulo_id, formato='pdf', guia=0) }}"><i class="fas fa-file-pdf me-1 text-danger"></i> PDF Solo Diapositivas (Alumno)</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-3" id="presenter-workspace">
+        <!-- Escenario 16:9 de la Diapositiva -->
+        <div class="col-lg-8" id="slide-col">
+            <div class="slide-stage" id="slide-stage">
+                <!-- Renderizado dinámico JS -->
+            </div>
+
+            <!-- Controles de Navegación -->
+            <div class="d-flex justify-content-between align-items-center mt-3 bg-white p-2 px-3 rounded shadow-sm border">
+                <button class="btn btn-outline-success btn-sm" id="btn-prev-slide">
+                    <i class="fas fa-chevron-left me-1"></i> Anterior (←)
+                </button>
+                <div class="text-center">
+                    <strong id="slide-counter" class="text-success">Diapositiva 1 / {{ deck.slides|length }}</strong>
+                    <span class="text-muted small ms-2" id="slide-time-badge"></span>
+                </div>
+                <button class="btn btn-success btn-sm" id="btn-next-slide">
+                    Siguiente (→) <i class="fas fa-chevron-right ms-1"></i>
+                </button>
+            </div>
+
+            <!-- Tira de Miniaturas -->
+            <div class="d-flex gap-2 overflow-auto py-2 mt-1" id="thumb-strip"></div>
+        </div>
+
+        <!-- Panel Derecho: Guía del Capacitador -->
+        <div class="col-lg-4" id="guide-col">
+            <div class="trainer-panel p-3 shadow-sm h-100 d-flex flex-column">
+                <div class="d-flex justify-content-between align-items-center border-bottom border-warning pb-2 mb-3">
+                    <h5 class="mb-0 fw-bold text-dark">
+                        <i class="fas fa-chalkboard-teacher text-warning me-2"></i>Guía del Capacitador
+                    </h5>
+                    <span class="badge bg-dark" id="guide-time">10 min</span>
+                </div>
+
+                <div class="mb-3">
+                    <small class="text-uppercase fw-bold text-secondary d-block mb-1">
+                        <i class="fas fa-comment-dots text-success me-1"></i> Guion de Exposición
+                    </small>
+                    <div class="p-2 px-3 bg-white rounded border small" id="guide-guion" style="line-height: 1.6;"></div>
+                </div>
+
+                <div class="mb-3">
+                    <small class="text-uppercase fw-bold text-primary d-block mb-1">
+                        <i class="fas fa-question-circle me-1"></i> Pregunta Dinamizadora (Grupo)
+                    </small>
+                    <div class="p-2 px-3 bg-white rounded border border-primary small fw-semibold" id="guide-pregunta"></div>
+                </div>
+
+                <div class="mb-3">
+                    <small class="text-uppercase fw-bold text-danger d-block mb-1">
+                        <i class="fas fa-bullseye me-1"></i> Tip de Examen PECB / IRCA
+                    </small>
+                    <div class="p-2 px-3 bg-white rounded border border-danger small" id="guide-tip"></div>
+                </div>
+
+                <div class="mt-auto pt-2 border-top border-warning small text-muted">
+                    <strong>Objetivo del paquete:</strong> {{ deck.objetivo_capacitacion }}
+                    <div class="d-flex justify-content-between mt-2">
+                        {% if prev_id %}
+                        <a href="{{ url_for('capacitacion.la_presentacion', modulo_id=prev_id) }}" class="btn btn-outline-dark btn-sm">
+                            <i class="fas fa-step-backward me-1"></i> Paquete Anterior
+                        </a>
+                        {% else %}
+                        <span></span>
+                        {% endif %}
+                        {% if next_id %}
+                        <a href="{{ url_for('capacitacion.la_presentacion', modulo_id=next_id) }}" class="btn btn-dark btn-sm">
+                            Siguiente Paquete <i class="fas fa-step-forward ms-1"></i>
+                        </a>
+                        {% else %}
+                        <a href="{{ url_for('evaluacion.dashboard') }}" class="btn btn-success btn-sm">
+                            Ir al Simulador <i class="fas fa-play ms-1"></i>
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const DECK = {{ deck | tojson | safe }};
+    const SLIDES = DECK.slides;
+    const IMG_BASE = "{{ url_for('static', filename='capacitacion/slides_img/') }}";
+    let current = 0;
+
+    const stage = document.getElementById('slide-stage');
+    const counter = document.getElementById('slide-counter');
+    const timeBadge = document.getElementById('slide-time-badge');
+    const thumbStrip = document.getElementById('thumb-strip');
+    const guideTime = document.getElementById('guide-time');
+    const guideGuion = document.getElementById('guide-guion');
+    const guidePregunta = document.getElementById('guide-pregunta');
+    const guideTip = document.getElementById('guide-tip');
+
+    const BADGE_MAP = {
+        contenido: { lbl: 'CONCEPTOS', cls: 'bg-primary' },
+        grafica: { lbl: 'GRÁFICA DIDÁCTICA', cls: 'bg-info text-dark' },
+        ejemplo: { lbl: 'CASO PRÁCTICO', cls: 'bg-success' },
+        taller: { lbl: 'TALLER AUDITORÍA', cls: 'bg-warning text-dark' },
+        cierre: { lbl: 'CLAVES EXAMEN', cls: 'bg-secondary' },
+    };
+
+    function escapeHtml(str) {
+        return (str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function renderThumbs() {
+        thumbStrip.innerHTML = '';
+        SLIDES.forEach((s, i) => {
+            const btn = document.createElement('button');
+            btn.className = 'btn btn-light border thumb-btn p-2' + (i === current ? ' active-thumb' : '');
+            btn.innerHTML = `<div class="text-success fw-bold">#${i + 1} · ${s.tipo.toUpperCase()}</div><div class="text-truncate" style="max-width:165px;">${escapeHtml(s.titulo)}</div>`;
+            btn.addEventListener('click', () => { current = i; renderSlide(); });
+            thumbStrip.appendChild(btn);
+        });
+    }
+
+    function renderSlide() {
+        const s = SLIDES[current];
+        const g = s.guia_capacitador || {};
+
+        if (s.tipo === 'portada') {
+            const pts = s.puntos.map(p => `<li class="mb-2"><i class="fas fa-chevron-right text-warning me-2"></i>${escapeHtml(p)}</li>`).join('');
+            stage.innerHTML = `
+                <div class="row g-0 h-100">
+                    <div class="col-8 slide-cover-left p-4 p-md-5 d-flex flex-column justify-content-center">
+                        <span class="badge bg-success align-self-start px-3 py-2 mb-3">PAQUETE ${DECK.paquete_num} · AUDITOR LÍDER</span>
+                        <h2 class="fw-bold mb-2">${escapeHtml(s.titulo)}</h2>
+                        <p class="mb-4" style="color:#f5d080;">${escapeHtml(s.subtitulo)}</p>
+                        <small class="text-uppercase fw-bold mb-2" style="color:#f5d080;">Contenido del Paquete:</small>
+                        <ul class="list-unstyled mb-0 small">${pts}</ul>
+                    </div>
+                    <div class="col-4 slide-cover-right p-4 d-flex flex-column justify-content-center">
+                        <div class="mb-3"><small class="fw-bold d-block" style="color:#f5d080;">CERTIFICACIÓN</small><strong>ISO/IEC 27001:2022 Auditor Líder</strong></div>
+                        <div class="mb-3"><small class="fw-bold d-block" style="color:#f5d080;">MÓDULO</small><strong>${escapeHtml(DECK.modulo_num)}</strong></div>
+                        <div class="mb-3"><small class="fw-bold d-block" style="color:#f5d080;">NORMAS CLAVE</small><strong class="small">${escapeHtml(DECK.normas_clave)}</strong></div>
+                        <div class="mb-3"><small class="fw-bold d-block" style="color:#f5d080;">DURACIÓN</small><strong>${escapeHtml(DECK.duracion_total)}</strong></div>
+                        <div><small class="fw-bold d-block" style="color:#f5d080;">RECURSOS</small><strong>Gráfica + Casos + Guía</strong></div>
+                    </div>
+                </div>
+            `;
+        } else {
+            const b = BADGE_MAP[s.tipo] || { lbl: 'MÓDULO', cls: 'bg-success' };
+            let bodyHtml = '';
+            if (s.tipo === 'grafica' && s.grafica_key) {
+                const pts = s.puntos.map(p => `<li class="mb-2">${escapeHtml(p)}</li>`).join('');
+                bodyHtml = `
+                    <div class="row g-3 h-100 align-items-center">
+                        <div class="col-md-8 text-center">
+                            <img src="${IMG_BASE}${s.grafica_key}.png" alt="${escapeHtml(s.titulo)}" class="img-fluid rounded border shadow-sm" style="max-height: 390px;">
+                        </div>
+                        <div class="col-md-4 h-100">
+                            <div class="bg-white border rounded p-3 h-100 overflow-auto">
+                                <h6 class="text-success fw-bold mb-2"><i class="fas fa-eye me-1"></i>Claves Visuales</h6>
+                                <ul class="small ps-3 mb-0">${pts}</ul>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            } else {
+                const escenarioHtml = (s.tipo === 'ejemplo' && s.ejemplo_escenario)
+                    ? `<div class="alert alert-success py-2 px-3 mb-3 small fw-semibold"><i class="fas fa-briefcase me-1"></i> Escenario real de auditoría: ${escapeHtml(s.ejemplo_escenario)}</div>`
+                    : '';
+                const pts = s.puntos.map(p => `<li class="mb-2 d-flex align-items-start"><i class="fas fa-caret-right text-success me-2 mt-1"></i><span>${escapeHtml(p)}</span></li>`).join('');
+                bodyHtml = `
+                    ${escenarioHtml}
+                    <div class="bg-white border rounded p-3 p-md-4 flex-grow-1 overflow-auto">
+                        <ul class="list-unstyled mb-0" style="font-size: 0.96rem; line-height: 1.55;">${pts}</ul>
+                    </div>
+                `;
+            }
+
+            stage.innerHTML = `
+                <div class="slide-topbar px-4 py-2 d-flex justify-content-between align-items-center">
+                    <div>
+                        <h5 class="mb-0 fw-bold">${escapeHtml(s.titulo)}</h5>
+                        <small style="color:#f5d080;">${escapeHtml(s.subtitulo)}</small>
+                    </div>
+                    <span class="badge ${b.cls} px-3 py-2">${b.lbl}</span>
+                </div>
+                <div class="p-3 p-md-4 flex-grow-1 d-flex flex-column overflow-hidden">
+                    ${bodyHtml}
+                </div>
+                <div class="px-4 py-1 bg-white border-top d-flex justify-content-between text-muted" style="font-size:0.75rem;">
+                    <span>ISO/IEC 27001:2022 Auditor Líder (PECB/IRCA) · Paquete ${DECK.paquete_num} (${escapeHtml(DECK.modulo_num)})</span>
+                    <span>Diapositiva ${current + 1} / ${SLIDES.length}</span>
+                </div>
+            `;
+        }
+
+        counter.textContent = `Diapositiva ${current + 1} / ${SLIDES.length}`;
+        timeBadge.textContent = g.tiempo_min ? `⏱ ${g.tiempo_min}` : '';
+        guideTime.textContent = g.tiempo_min || '10 min';
+        guideGuion.textContent = g.guion || '';
+        guidePregunta.textContent = g.pregunta_dinamizadora || '';
+        guideTip.textContent = g.tip_examen || '';
+
+        document.getElementById('btn-prev-slide').disabled = (current === 0);
+        document.getElementById('btn-next-slide').disabled = (current === SLIDES.length - 1);
+        renderThumbs();
+    }
+
+    document.getElementById('btn-prev-slide').addEventListener('click', () => {
+        if (current > 0) { current--; renderSlide(); }
+    });
+    document.getElementById('btn-next-slide').addEventListener('click', () => {
+        if (current < SLIDES.length - 1) { current++; renderSlide(); }
+    });
+
+    const slideCol = document.getElementById('slide-col');
+    const guideCol = document.getElementById('guide-col');
+    function toggleGuide() {
+        const hidden = guideCol.classList.toggle('d-none');
+        slideCol.className = hidden ? 'col-12' : 'col-lg-8';
+    }
+    document.getElementById('btn-toggle-guide').addEventListener('click', toggleGuide);
+
+    function toggleFull() {
+        if (!document.fullscreenElement) {
+            stage.requestFullscreen && stage.requestFullscreen();
+        } else {
+            document.exitFullscreen && document.exitFullscreen();
+        }
+    }
+    document.getElementById('btn-fullscreen').addEventListener('click', toggleFull);
+
+    document.addEventListener('keydown', (e) => {
+        if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+        if (e.key === 'ArrowRight' || e.key === ' ') { if (current < SLIDES.length - 1) { current++; renderSlide(); } }
+        if (e.key === 'ArrowLeft') { if (current > 0) { current--; renderSlide(); } }
+        if (e.key.toLowerCase() === 'n') toggleGuide();
+        if (e.key.toLowerCase() === 'f') toggleFull();
+    });
+
+    renderSlide();
+});
+</script>
+{% endblock %}

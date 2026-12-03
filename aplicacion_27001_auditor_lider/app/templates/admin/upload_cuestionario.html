@@ -1,0 +1,116 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2><i class="fas fa-upload"></i> Importar Cuestionario desde CSV</h2>
+
+    <div class="row mt-4">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header bg-primary text-white">
+                    <h5><i class="fas fa-file-csv"></i> Subir Archivo CSV</h5>
+                </div>
+                <div class="card-body">
+                    <form method="POST" enctype="multipart/form-data">
+                        <div class="mb-3">
+                            <label for="archivo" class="form-label">Seleccionar Archivo CSV</label>
+                            <input type="file" class="form-control" id="archivo" name="archivo" accept=".csv" required>
+                            <div class="form-text">Archivo debe tener formato CSV con encoding UTF-8</div>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="validar_unicidad"
+                                    name="validar_unicidad" checked>
+                                <label class="form-check-label" for="validar_unicidad">
+                                    <strong>Validar unicidad de preguntas</strong>
+                                    <div class="form-text">Detecta y omite preguntas duplicadas mediante hash MD5</div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="crear_backup" name="crear_backup"
+                                    checked>
+                                <label class="form-check-label" for="crear_backup">
+                                    <strong>Crear backup antes de importar</strong>
+                                    <div class="form-text">Respaldo automático del banco actual</div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="reemplazar_todo"
+                                    name="reemplazar_todo">
+                                <label class="form-check-label" for="reemplazar_todo">
+                                    <strong class="text-danger">Reemplazar TODO el banco de preguntas</strong>
+                                    <div class="form-text text-danger">⚠️ Elimina todas las preguntas existentes antes
+                                        de importar</div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="fas fa-check"></i> Importar Cuestionario
+                            </button>
+                            <a href="{{ url_for('admin.cuestionarios') }}" class="btn btn-secondary">
+                                <i class="fas fa-times"></i> Cancelar
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card">
+                <div class="card-header bg-info text-white">
+                    <h5><i class="fas fa-info-circle"></i> Formato CSV</h5>
+                </div>
+                <div class="card-body">
+                    <h6>Columnas Requeridas:</h6>
+                    <ul class="small">
+                        <li>numero_pregunta</li>
+                        <li>dominio</li>
+                        <li>pregunta</li>
+                        <li>opcion_a, opcion_b, opcion_c, opcion_d</li>
+                        <li>respuesta_correcta</li>
+                        <li>retroalimentacion (todas)</li>
+                        <li>referencia_norma</li>
+                        <li>nivel_dificultad</li>
+                        <li>activa</li>
+                    </ul>
+
+                    <hr>
+
+                    <h6>Archivos Disponibles:</h6>
+                    <ul class="small">
+                        <li>banco_3000_preguntas_*.csv</li>
+                        <li>backup_preguntas_*.csv</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card mt-3">
+                <div class="card-header bg-warning">
+                    <h5><i class="fas fa-exclamation-triangle"></i> Importante</h5>
+                </div>
+                <div class="card-body">
+                    <p class="small">
+                        <strong>Validación de Unicidad:</strong><br>
+                        El sistema verifica duplicados mediante:
+                    </p>
+                    <ul class="small">
+                        <li>Hash MD5 del texto completo</li>
+                        <li>Hash MD5 solo de la pregunta</li>
+                        <li>Número de pregunta</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

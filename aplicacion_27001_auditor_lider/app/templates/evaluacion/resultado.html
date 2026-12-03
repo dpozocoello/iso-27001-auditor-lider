@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container my-5">
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-lg">
+                <div class="card-header {% if evaluacion.aprobado %}bg-success{% else %}bg-danger{% endif %} text-white text-center py-4">
+                    <h2 class="mb-0">
+                        {% if evaluacion.aprobado %}
+                            <i class="fas fa-check-circle fa-3x mb-3"></i><br>
+                            ¡APROBADO!
+                        {% else %}
+                            <i class="fas fa-times-circle fa-3x mb-3"></i><br>
+                            REPROBADO
+                        {% endif %}
+                    </h2>
+                    <h1 class="display-3">{{ '%.1f' | format(evaluacion.porcentaje) }}%</h1>
+                    <p class="mb-0">{{ evaluacion.preguntas_correctas }} correctas de {{ evaluacion.preguntas_totales }}</p>
+                </div>
+                <div class="card-body p-4">
+                    <h5>Estadísticas por Dominio:</h5>
+                    <table class="table">
+                        <thead><tr><th>Dominio</th><th>Correctas</th><th>Total</th><th>%</th></tr></thead>
+                        <tbody>
+                            {% for stat in estadisticas %}
+                            <tr>
+                                <td>{{ stat.dominio }}</td>
+                                <td>{{ stat.correctas }}</td>
+                                <td>{{ stat.total }}</td>
+                                <td>{{ '%.0f' | format(stat.porcentaje) }}%</td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                    <div class="text-center mt-4">
+                        <a href="{{ url_for('evaluacion.ver_detalles', id=evaluacion.id_evaluacion) }}" class="btn btn-primary">
+                            <i class="fas fa-list"></i> Ver Respuestas Detalladas
+                        </a>
+                        <a href="{{ url_for('evaluacion.dashboard') }}" class="btn btn-secondary">
+                            <i class="fas fa-home"></i> Volver al Dashboard
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

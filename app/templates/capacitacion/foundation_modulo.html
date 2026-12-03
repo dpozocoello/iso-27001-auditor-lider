@@ -1,0 +1,244 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container-fluid my-4">
+    <!-- Barra superior -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center bg-white p-3 rounded shadow-sm mb-3 mx-1 gap-2">
+        <div>
+            <span class="badge bg-{{ modulo.color }} me-2">Módulo {{ modulo.numero }}</span>
+            <span class="badge bg-light text-secondary border me-2">{{ modulo.clausula }}</span>
+            <strong class="text-primary">{{ modulo.titulo }}</strong>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <a href="{{ url_for('capacitacion.foundation_presentacion', modulo_id=modulo.id) }}" class="btn btn-dark btn-sm fw-bold">
+                <i class="fas fa-chalkboard-teacher me-1"></i> Presentar Diapositivas
+            </a>
+            <a href="{{ url_for('capacitacion.descargar_diapositivas', modulo_id=modulo.id, formato='pptx') }}" class="btn btn-warning text-dark btn-sm fw-bold">
+                <i class="fas fa-file-powerpoint me-1"></i> PPTX
+            </a>
+            <a href="{{ url_for('capacitacion.descargar_diapositivas', modulo_id=modulo.id, formato='pdf', guia=1) }}" class="btn btn-danger btn-sm fw-bold">
+                <i class="fas fa-file-pdf me-1"></i> PDF + Guía
+            </a>
+            <a href="{{ url_for('capacitacion.foundation') }}" class="btn btn-outline-secondary btn-sm">
+                <i class="fas fa-arrow-left me-1"></i> Volver al Temario
+            </a>
+            <a href="{{ url_for('evaluacion.nueva_evaluacion', modalidad='foundation') }}" class="btn btn-success btn-sm">
+                <i class="fas fa-play-circle me-1"></i> Simulador
+            </a>
+        </div>
+    </div>
+
+    <div class="row mx-1 g-3">
+        <!-- Columna 1: Navegación de Módulos -->
+        <div class="col-lg-3">
+            <div class="card shadow-sm border-0 sticky-top" style="top: 20px;">
+                <div class="card-header bg-primary text-white py-2">
+                    <i class="fas fa-list-ol me-1"></i> Syllabus {{ meta.codigo }}
+                </div>
+                <div class="list-group list-group-flush small">
+                    {% for m in modulos %}
+                    <a href="{{ url_for('capacitacion.foundation_modulo', modulo_id=m.id) }}"
+                       class="list-group-item list-group-item-action d-flex justify-content-between align-items-center {% if m.id == modulo.id %}active{% endif %}">
+                        <span><strong>{{ m.numero }}.</strong> {{ m.titulo }}</span>
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Columna 2: Contenido del Módulo -->
+        <div class="col-lg-6">
+            <div class="card shadow-sm border-0 mb-3">
+                <div class="card-body p-4" style="line-height: 1.7;">
+                    <div class="mb-3 pb-3 border-bottom">
+                        <h2 class="fw-bold text-dark mb-1">
+                            <i class="fas {{ modulo.icono }} text-{{ modulo.color }} me-2"></i>{{ modulo.titulo }}
+                        </h2>
+                        <p class="text-muted mb-2">{{ modulo.subtitulo }}</p>
+                        <div class="d-flex flex-wrap gap-1">
+                            {% for sub in modulo.subtemas %}
+                            <span class="badge bg-light text-dark border">{{ sub }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <!-- Contenido Formateado -->
+                    <div class="foundation-module-content">
+                        {{ modulo.resumen_html | safe }}
+                    </div>
+
+                    <!-- Puntos Clave de Examen -->
+                    {% if modulo.puntos_clave_examen %}
+                    <div class="card border-warning bg-light mt-4">
+                        <div class="card-header bg-warning text-dark fw-bold">
+                            <i class="fas fa-bullseye me-1"></i> Puntos Clave para el Examen {{ meta.codigo }}
+                        </div>
+                        <div class="card-body">
+                            <ul class="mb-0 small">
+                                {% for punto in modulo.puntos_clave_examen %}
+                                <li class="mb-1">{{ punto }}</li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <!-- Taller y Lecturas Normativas Relacionadas -->
+                    {% if taller_rel or modulo.lectura_relacionada %}
+                    <div class="row g-2 mt-3">
+                        {% if taller_rel %}
+                        <div class="col-md-6">
+                            <div class="p-3 border rounded bg-light h-100">
+                                <small class="text-uppercase text-primary fw-bold">Taller Práctico Asociado</small>
+                                <p class="small mb-2 mt-1"><strong>Taller {{ taller_rel.numero }}:</strong> {{ taller_rel.titulo }}</p>
+                                <a href="{{ url_for('capacitacion.foundation') }}#talleres" class="btn btn-sm btn-primary">
+                                    <i class="fas fa-tools me-1"></i> Ir al Taller
+                                </a>
+                            </div>
+                        </div>
+                        {% endif %}
+                        {% if modulo.lectura_relacionada %}
+                        <div class="col-md-6">
+                            <div class="p-3 border rounded bg-light h-100">
+                                <small class="text-uppercase text-secondary fw-bold">Normativa de Referencia</small>
+                                <ul class="list-unstyled small mb-0 mt-1">
+                                    {% for lec in modulo.lectura_relacionada %}
+                                    <li class="mb-1">
+                                        <a href="{{ url_for('capacitacion.leer', norma=lec.norma) }}" class="text-decoration-none">
+                                            <i class="fas fa-file-alt me-1"></i> {{ lec.titulo }}
+                                        </a>
+                                    </li>
+                                    {% endfor %}
+                                </ul>
+                            </div>
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endif %}
+
+                    <!-- Navegación Anterior / Siguiente -->
+                    <div class="d-flex justify-content-between align-items-center mt-4 pt-3 border-top">
+                        {% if prev_modulo %}
+                        <a href="{{ url_for('capacitacion.foundation_modulo', modulo_id=prev_modulo.id) }}" class="btn btn-outline-secondary btn-sm">
+                            <i class="fas fa-chevron-left me-1"></i> {{ prev_modulo.numero }}. {{ prev_modulo.titulo }}
+                        </a>
+                        {% else %}
+                        <span></span>
+                        {% endif %}
+
+                        <button type="button" class="btn btn-outline-success btn-sm" id="btn-mark-done" data-modulo-id="{{ modulo.id }}">
+                            <i class="fas fa-check-circle me-1"></i> Marcar completado
+                        </button>
+
+                        {% if next_modulo %}
+                        <a href="{{ url_for('capacitacion.foundation_modulo', modulo_id=next_modulo.id) }}" class="btn btn-primary btn-sm">
+                            {{ next_modulo.numero }}. {{ next_modulo.titulo }} <i class="fas fa-chevron-right ms-1"></i>
+                        </a>
+                        {% else %}
+                        <a href="{{ url_for('evaluacion.nueva_evaluacion', modalidad='foundation') }}" class="btn btn-success btn-sm">
+                            Ir al Simulador <i class="fas fa-flag-checkered ms-1"></i>
+                        </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Columna 3: Mis Apuntes Persistentes -->
+        <div class="col-lg-3">
+            <div class="card shadow-sm border-0 sticky-top" style="top: 20px; height: 78vh;">
+                <div class="card-header bg-warning text-dark py-2 d-flex justify-content-between align-items-center">
+                    <span class="fw-bold small"><i class="fas fa-sticky-note me-1"></i> Mis Apuntes</span>
+                    <button class="btn btn-sm btn-success py-0 px-2" id="btn-save-note"><i class="fas fa-save"></i> Guardar</button>
+                </div>
+                <div class="card-body p-0 d-flex flex-column">
+                    <textarea id="note-editor" class="form-control border-0 p-3 h-100"
+                        placeholder="Escribe tus apuntes de este módulo... (Se guardan automáticamente)"
+                        style="resize: none; font-size: 0.9rem; background-color: #fdfbf7;"></textarea>
+                </div>
+                <div class="card-footer p-2 text-center text-muted small" id="note-status">Cargando apuntes...</div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    // 1. Marcar módulo como completado (comparte localStorage con hub Foundation)
+    const PROGRESS_KEY = 'iso27001_foundation_progress_v1';
+    const btnDone = document.getElementById('btn-mark-done');
+    const modId = btnDone.dataset.moduloId;
+    let progress = JSON.parse(localStorage.getItem(PROGRESS_KEY) || '{}');
+
+    function updateDoneBtn() {
+        if (progress[modId]) {
+            btnDone.classList.remove('btn-outline-success');
+            btnDone.classList.add('btn-success');
+            btnDone.innerHTML = '<i class="fas fa-check-double me-1"></i> Módulo Completado';
+        } else {
+            btnDone.classList.remove('btn-success');
+            btnDone.classList.add('btn-outline-success');
+            btnDone.innerHTML = '<i class="fas fa-check-circle me-1"></i> Marcar completado';
+        }
+    }
+    btnDone.addEventListener('click', () => {
+        progress[modId] = !progress[modId];
+        localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress));
+        updateDoneBtn();
+    });
+    updateDoneBtn();
+
+    // 2. Apuntes persistentes vía API existente de NotaCapacitacion
+    const editor = document.getElementById('note-editor');
+    const statusText = document.getElementById('note-status');
+    const btnSave = document.getElementById('btn-save-note');
+    const normaId = "{{ norma_id }}";
+    let saveTimeout = null;
+
+    fetch(`/capacitacion/notas/${normaId}`)
+        .then(res => res.json())
+        .then(data => {
+            if (data.status === 'success') {
+                editor.value = data.contenido;
+                statusText.innerHTML = '<i class="fas fa-cloud-download-alt text-success"></i> Apuntes cargados.';
+            } else {
+                statusText.innerHTML = '<i class="fas fa-info-circle text-primary"></i> Espacio libre para apuntes.';
+            }
+        }).catch(() => {
+            statusText.innerHTML = '<i class="fas fa-exclamation-triangle text-danger"></i> Error cargando apuntes.';
+        });
+
+    function saveNote() {
+        statusText.innerHTML = '<i class="fas fa-spinner fa-spin text-primary"></i> Guardando...';
+        fetch('{{ url_for("capacitacion.guardar_nota") }}', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+            body: JSON.stringify({ norma: normaId, contenido: editor.value })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.status === 'success') {
+                const time = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                statusText.innerHTML = `<i class="fas fa-check text-success"></i> Guardado a las ${time}`;
+            } else {
+                statusText.innerHTML = '<i class="fas fa-times text-danger"></i> No se pudo guardar.';
+            }
+        }).catch(() => {
+            statusText.innerHTML = '<i class="fas fa-wifi text-danger"></i> Error de conexión.';
+        });
+    }
+
+    editor.addEventListener('input', () => {
+        statusText.innerHTML = '<i class="fas fa-pencil-alt"></i> Escribiendo...';
+        if (saveTimeout) clearTimeout(saveTimeout);
+        saveTimeout = setTimeout(saveNote, 1500);
+    });
+    btnSave.addEventListener('click', () => {
+        if (saveTimeout) clearTimeout(saveTimeout);
+        saveNote();
+    });
+});
+</script>
+{% endblock %}

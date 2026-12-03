@@ -1,0 +1,997 @@
+<div class="pdf-content">
+<div class="pdf-page text-start" id="page-1" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 1 / 71</h6>
+<h4 class="text-primary mt-3 mb-2">IMPLEMENTAITON 
+GUIDE</h4>
+</div>
+<div class="pdf-page text-start" id="page-2" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 2 / 71</h6>
+<h4 class="text-primary mt-3 mb-2">INTRODUCTION</h4>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">This guide is going to walk you through implementing the ISO27001 Toolkit. At the</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">end of this process, you will be ISO27001 Stage 1 Ready and have an effective</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Information Security Management System (ISMS). Assuming you follow and</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">complete the steps.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Whether you are a business implementing yourself or a consultant implementing for</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">your clients this guide has your back.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">If you have any questions, you can contact me at:</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Stuart@hightable.io</h5>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">https://www.linkedin.com/in/stuartabarker/</h5>
+</div>
+<div class="pdf-page text-start" id="page-3" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 3 / 71</h6>
+<h4 class="text-primary mt-3 mb-2">RESOURCES TO HELP 
+YOU</h4>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">You have a wealth of resources to help you. An absolute feast of information. Over</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">20 years of knowledge and experience are now at your fingertips.</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Video Guides</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">To implement ISO 27001 a set of video guides will walk you through everything you</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">need to know and how to do it. There is an extensive YouTube channel, but you are</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">best placed to start here:</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">https://youtube.com/playlist?list=PLCHmT3D9hgL7jWTQUJNyj-1Tm2fMFlmvV</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">ISO 27001 Guides</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">You have access to a wealth of blogs on ISO27001 on the website.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">ISO27001 Reference Guide: Clause by Clause: https://hightable.io/the-ultimate-</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">iso27001-reference-guide-2023-clause-by-clause/</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">ISO27001 ANNEX A Reference Guide: https://hightable.io/iso27001-annex-a-</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">iso27002-reference-guide-2023-clause-by-clause/</h5>
+</div>
+<div class="pdf-page text-start" id="page-4" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 4 / 71</h6>
+<h4 class="text-primary mt-3 mb-2">YOUR TABLE OF 
+CONTENTS</h4>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">IMPLEMENTAITON GUIDE ....................................................................................... 1</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">INTRODUCTION ........................................................................................................ 2</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">RESOURCES TO HELP YOU ................................................................................... 3</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Video Guides .......................................................................................................... 3</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">ISO 27001 Guides .................................................................................................. 3</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">YOUR TABLE OF CONTENTS .................................................................................. 4</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Audit Compliance Report ......................................................................................... 10</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Document Builds ...................................................................................................... 13</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Variables to Change ............................................................................................. 13</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">GREEN Text ......................................................................................................... 13</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">[Text in Brackets] .................................................................................................. 14</p>
+</div>
+<div class="pdf-page text-start" id="page-5" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 5 / 71</h6>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">The Order in Which to Tackle the Pack .................................................................... 15</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Brand the Pack ......................................................................................................... 16</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">When branding ..................................................................................................... 16</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Assign Your Team .................................................................................................... 17</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Assign Owners of Documents .............................................................................. 17</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Complete: Information Security Assigned Roles and Responsibilities .............. 18</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Complete: Information Security Management System Document Tracker ........ 19</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Assign Owners of the ANNEX A Controls ......................................................... 20</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Update each document in the toolkit to assign the owner. ................................ 21</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">CHECK POINT 1 ...................................................................................................... 22</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Document Who You Are and What You Have .......................................................... 23</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Organisation Overview ......................................................................................... 24</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Context of Organisation ........................................................................................ 25</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Documented Scope .............................................................................................. 26</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Legal and Contractual Requirements Register ..................................................... 27</p>
+</div>
+<div class="pdf-page text-start" id="page-6" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 6 / 71</h6>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Physical and Virtual Asset Register ...................................................................... 28</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Data Asset Register .............................................................................................. 29</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Software Licence Assets Register ........................................................................ 30</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Statement of Applicability ..................................................................................... 31</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Third Party Supplier Register / Contracts / Security Certificates ........................... 32</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">CHECKPOINT 2 ....................................................................................................... 34</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Document Your Information Security Management System ..................................... 35</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Information Security Objectives ............................................................................ 36</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">The Information Security Management System Overview .................................... 37</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Competency Matrix ............................................................................................... 38</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Information Classification Summary ..................................................................... 38</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Information Security Measures Report ................................................................. 39</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">CHECKPOINT 3 ....................................................................................................... 40</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Document Your Policies ........................................................................................... 41</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">CHECKPOINT 4 ....................................................................................................... 42</p>
+</div>
+<div class="pdf-page text-start" id="page-7" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 7 / 71</h6>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Conduct Your Risk Review ....................................................................................... 43</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Risk Review Meeting ............................................................................................ 43</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Risk Register ........................................................................................................ 44</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Supporting Resources .......................................................................................... 44</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">CHECKPOINT 5 ....................................................................................................... 45</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Create Your Plans .................................................................................................... 46</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Audit Plan ............................................................................................................. 46</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Communication Plan ............................................................................................. 47</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Information Security Management System Plan ................................................... 48</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">CHECKPOINT 6 ....................................................................................................... 49</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Train Everyone. ........................................................................................................ 50</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">CHECKPOINT 7 ....................................................................................................... 51</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Implement and Test Business Continuity ................................................................. 52</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Business Impact Assessment ............................................................................... 52</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Business Impact Analysis Exec Summary ............................................................ 52</p>
+</div>
+<div class="pdf-page text-start" id="page-8" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 8 / 71</h6>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Business Continuity Objectives and Strategy ....................................................... 53</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Business Continuity Plan ...................................................................................... 53</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Disaster Recovery Scenario Plans ....................................................................... 53</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Disaster Recovery Tests ....................................................................................... 54</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Business Continuity Desk Top Test ...................................................................... 54</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">CHECKPOINT 8 ....................................................................................................... 54</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Implement Your Operational Processes ................................................................... 56</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Operations Security Manual ................................................................................. 57</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Implement and Evidence Operational Processes ................................................. 58</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">CHECKPOINT 9 ....................................................................................................... 59</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Conduct Your Internal Audit ..................................................................................... 60</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">CHECKPOINT 10 ..................................................................................................... 61</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Hold Your Management Review Meeting ................................................................. 62</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Management Review Meeting ONE...................................................................... 62</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">CHECKPOINT 11 ..................................................................................................... 65</p>
+</div>
+<div class="pdf-page text-start" id="page-9" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 9 / 71</h6>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Communicate Your New Information Security Management System ....................... 66</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Operate Your Information Security Management System ........................................ 67</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Prepare To Be Audited ............................................................................................. 67</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Conclusion ............................................................................................................... 70</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Good Luck. You’ve got this. ..................................................................................... 71</p>
+</div>
+<div class="pdf-page text-start" id="page-10" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 10 / 71</h6>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Audit Compliance 
+Report</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">The best place to start is in the audit folder. This is folder 8. The audit folder has 4</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">files, we will come back to that later, but for now the file that you want is called:</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">1b. Audit Template ISO 27002 2013 and 2022 Version PRE-MAPPED</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">We use the audit template to, well, conduct audits throughout the year as the</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">working document. BUT this version is already pre mapped and pre completed to the</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">pack that you have just bought. There are several tabs</h5>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">• Front Sheet – the version control and document mark up</h5>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">• Dashboard – the management level compliance report sheet,</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">• ISO 27001 ISMS - the ISMS audit sheet - 1 for each version of the standard</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">• Annex A – the controls audit sheet - 1 for each version of the standard</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">For now, you are going to go ahead and look at the ISO 27001 ISMS tab.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">If you look at the ISO 27001 ISMS tab you will that is already mapped to the</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">document pack. How fast was that?</h5>
+</div>
+<div class="pdf-page text-start" id="page-11" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 11 / 71</h6>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">You have the ISO 27001 clause number, the title, the control objective and then the</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">evidence columns. In the positive evidence column, we have recorded which</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">documents you have that meet the control objective.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">You will also see that you have a column on the far right called Guidance. For each</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">clause you will see a link to a detailed blog specific to that clause.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">So, you know have a document that lists all the control requirements of the</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">ISMS and how the pack meets that requirement to make you compliant with a</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">link to a specific blog on the requirements of that clause and how to meet it.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">You also have this for both versions of ISO27001, including the 2022 updated</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">version.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">In addition, you have it for the ISO27001 Annex A/ ISO27002, including the 2022</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">updated version.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">This is the bare minimum clearly but is the massive boost and time saver and</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">you can now see EXACTLY why you have the documents you have and</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">which parts of the ISO 27001 ISMS standard they meet.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">The ISO 27001 toolkit is not designed to specifically address the business controls</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">that are required in the ANNEX A but now would be a good time to look at the</p>
+</div>
+<div class="pdf-page text-start" id="page-12" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 12 / 71</h6>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">ANNEX A tab audit sheet to see the list of all the ANNEX A controls that you will</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">potentially require.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">This is where you will record your audit results and it is a good idea to do a gap</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">analysis of your business and record the findings.</p>
+</div>
+<div class="pdf-page text-start" id="page-13" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 13 / 71</h6>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Document Builds</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">The documents are what good looks like. Overall, they will apply as is, with only</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">certain areas requiring your input. You should read them, understand, and change</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">them based on your needs, irrespective of the variables below. Remember they are</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">designed to be highly customisable and flexible and be adaptable as you change</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">and grow.  But for guidance:</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Variables to Change</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">There are variables within the documents that either require your attention, a</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">change, an acceptance, or some information.</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">GREEN Text</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Whilst all text should be considered for review, text that is in GREEN denotes that</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">you have action to take or something to do. This text maybe an example, an</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">instruction or text that requires you to confirm you do it. This is GREEN to draw your</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">attention. Once you have made your change, added your information or to accept</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">the text, set the text to BLACK.</p>
+</div>
+<div class="pdf-page text-start" id="page-14" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 14 / 71</h6>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">There should be no GREEN text in a document when the time comes to sign off and</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">release it.</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">[Text in Brackets]</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">[Text in Brackets] often refers to a place holder that requires your actual information.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">They are self-explanatory. Make the change and remove the brackets so the text</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">flows.</p>
+</div>
+<div class="pdf-page text-start" id="page-15" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 15 / 71</h6>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">The Order in Which to 
+Tackle the Pack</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Follow along in the ISO 27001 Implementation Checklist. Here you will find further</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">guidance and you can mark off as you complete each step. It includes an automated</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">management reporting dashboard to track your progress.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">The order in which you tackle the pack is going to be based on the size of your</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">organisation and your own experience and preference but a good order to tackle the</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">pack based on experience is as follows.</p>
+</div>
+<div class="pdf-page text-start" id="page-16" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 16 / 71</h6>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Brand the Pack</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">You are going to want to make the documents look like you. All the documents have</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">standard mark-up such as version control and classification and it is recommended</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">that you do not remove these elements from the pages to remain compliant. Of</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">course, you can move them around, change the layout as needed.</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">When branding</h5>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">• Update the logo to your company</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">• Change all occurrences of the place holder text [Company] with your</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">company name.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">• Change the font if applicable to your company font although based on</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">experience this can be a ball ache and my advice is to leave as is.</p>
+</div>
+<div class="pdf-page text-start" id="page-17" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 17 / 71</h6>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Assign Your Team</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Even a small organisation of 1 or 2 people there are roles that need to be allocated.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">In this step, like the Avenger’s, you will Assemble.</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Assign Owners of Documents</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">You want to assign owners to documents. Owners of documents are going to be</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">responsible for completing the required documents, maintaining the documents, and</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">reviewing the documents. Think of it this way, if someone was to ask about a</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">particular document – who is the person that knows everything about it and what it</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">covers? We are going to get audited at some point and you want to know exactly</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">who to speak to about the document and its topic.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Getting this right is a key step. It will require agreement with the person that you</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">assign ownership.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">You can assign it to a team not a person. I advise against it and recommend</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">assigning to a person. This is about accountability. In my experience assigning it to a</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">team means no one is accountable, so no one maintains it, people in the team will</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">not know about it, it will cause problems come the audit. Think, accountability.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Nothing focuses the mind like having your name on the document.</p>
+</div>
+<div class="pdf-page text-start" id="page-18" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 18 / 71</h6>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Complete: Information Security <br>Assigned Roles and Responsibilities</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Complete the following document:</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">2 The Information Security Management System / 2 Information Security Roles</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Assigned and Responsibilities</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">This document is a required document with place holders for key roles. Add the</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">names of the people that are responsible and at this point consider who is on your</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Management Review Team. The Management Review Team is the oversight body</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">that you will implement that has key responsibilities and meets to follow a structured,</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">dictated agenda, for which we have provided a template. For now, complete this</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">document.</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">How to video: https://youtu.be/dLHZ_TNX_kQ</h5>
+</div>
+<div class="pdf-page text-start" id="page-19" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 19 / 71</h6>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Complete: Information Security <br>Management System Document <br>Tracker</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Complete the following document adding in any other relevant documents that are</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">missing:</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">2. Information Security Management System / Information Security Management</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">System Document Tracker</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Maintain this document throughout your build. For now, do not worry about updating</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">the version information until you have your first complete version 1 milestone pack.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Just record the document owners.</p>
+</div>
+<div class="pdf-page text-start" id="page-20" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 20 / 71</h6>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Assign Owners of the ANNEX A 
+Controls</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Annex A is the business controls. You will rely on the people in the business that run</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">and manage those departments, functions, and controls to bring their areas of</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">responsibility up to speed. Whilst Annex A implementation is part of the Stage 2 and</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">not covered here, having the owners assigned is required. To have any kind of a</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">chance you want accountability, to know who is responsible and as with the</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">document assignment above, who the auditor is going to speak to about each</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">control.</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Complete: ISMS Annex A Controls - Accountability Matrix</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">2. Information Security Management System / ISMS Annex A Controls -</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Accountability Matrix</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">The ISMS Annex A Controls - Accountability Matrix is a great little document. It is a</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">cut down version of a RACI matrix. You want to complete at least column D with the</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">primary name of the primary person for the ANNEX A control.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">You have both versions of the standard / controls, and it is recommended you</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">complete this for both versions, even if you are not certifying against both control</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">sets. The Annex A Controls are straight forward.</p>
+</div>
+<div class="pdf-page text-start" id="page-21" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 21 / 71</h6>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Update each document in the toolkit <br>to assign the owner.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Every document in the toolkit has a place holder for the document owner. In each</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">document replace the text in brackets – [Document Owner] – with the person that</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">you have assigned and agreed as the document owner. You may want to consider</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">using the persons job title rather than name.</p>
+</div>
+<div class="pdf-page text-start" id="page-22" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 22 / 71</h6>
+<h4 class="text-primary mt-3 mb-2">CHECK POINT 1</h4>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">At this check point you now have</h5>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">• A Branded Pack that is branded to your company</h5>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">• Document owners assigned for the ISMS</h5>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">• Control owners assigned for the ANNEX A Controls</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">• The required roles and responsibilities for the ISMS assigned</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">• The Management Review Team assigned</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">• An understanding of the requirements of ISO 27001 and how the pack</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">addresses those requirements. Where to find that information.</p>
+</div>
+<div class="pdf-page text-start" id="page-23" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 23 / 71</h6>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Document Who You 
+Are and What You 
+Have</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">In the last section you allocated owners to documents in the Information Security</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Management System Document Tracker.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Now is the time to go ahead and complete the documents.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Either assigning to the document owner or working with the document owner review</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">each document, updating the variables (see section above) as required and filling in</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">the required information.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">To help you there are video guides provided on each significant document.</p>
+</div>
+<div class="pdf-page text-start" id="page-24" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 24 / 71</h6>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Organisation Overview</h5>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">1 Context of Organisation / 1 Organisation Overview</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">The organisation overview is straightforward information about you, that you already</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">know about you. You may have it in different locations, or some of it, or none of it.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Now is the time to collate it into one document. We are making a link between who</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">we are and the information security management system we have built.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">When we built it, did we consider our business objectives? Our strategy? Our</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">locations. Simple stuff but you want to draw a link and demonstrate it.</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">How to video: https://www.youtube.com/watch?v=iwSr-LloQ6Y</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">A guide to the organisation overview and more details: https://hightable.io/iso-27001-</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">organisation-overview/</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Document: https://hightable.io/iso-27001-clause-4-1-understanding-the-organisation-</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">and-its-context/</h5>
+</div>
+<div class="pdf-page text-start" id="page-25" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 25 / 71</h6>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Context of Organisation</h5>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">1 Context of Organisation / 2 Context of Organisation</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Context of Organisation wants us to show that we have worked out who our</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">interested parties are (our stakeholders), what their requirements are and again to</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">show link between that and our information security management system. In</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">addition, it talks about internal and external issues, which are in effect risks, so we</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">record them here. We will show if we have considered it and it is NOT a risk. This is</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">valid and great as auditors love to test us and check we have considered all</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">possibilities. Here we can say, yes, we considered and for us, no it was not a risk. It</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">will also show if we do in fact, YES, consider it a risk. If this is the case, make sure to</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">include it in your risk register and to put the risk reference number here in this</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">document. This creates the link between issues and risks that need to be managed.</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">How to video: https://youtu.be/asYMhvFw7-U</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">A guide to the context of organisation and more details: https://hightable.io/context-</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">of-organisation/</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Document: https://hightable.io/iso-27001-clause-4-1-understanding-the-organisation-</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">and-its-context/</h5>
+</div>
+<div class="pdf-page text-start" id="page-26" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 26 / 71</h6>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Document: https://hightable.io/iso-27001-clause-4-2-understanding-the-needs-and-</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">expectations-of-interested-parties/</h5>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Documented Scope</h5>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">1 Context of Organisation / 3 Documented ISMS Scope</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Getting the scope right is absolutely key. It drives the complexity, the work you have</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">to do, the costs and more. Take time to get this right. High level you want the scope</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">to cover the products / services that you provide to customers that customers are</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">asking for you to be certified for. It is customer driven.</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">How to video: https://youtu.be/5RXi_8INtgg</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">A guide to the ISO 27001 scope and more details and guidance:</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">https://hightable.io/iso-27001-scope-statement/</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Document: https://hightable.io/iso-27001-clause-4-3-determining-the-scope-of-the-</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">information-security-management-system/</h5>
+</div>
+<div class="pdf-page text-start" id="page-27" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 27 / 71</h6>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Legal and Contractual 
+Requirements Register</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">1 Context of Organisation / 4 Legal and Contractual Requirements Register</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">You are expected to run your business in line with the laws and regulations of where</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">you operate. Using the guidance of legal counsel complete the legal register. What</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">you should note here is that whatever law or regulation you say applies to you, is fair</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">game an in scope for your certification audit. People can fail on this. So, if you say it</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">applies, before you go for certification, make sure that you do and can evidence you</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">do. It is a massive catch all and one downside of the standard. Things like PAT</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">testing, Fire Extinguishers, Data Protection all come in scope to catch you out if</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">relevant laws apply to you. We are not lawyers; we cannot provide legal advice and</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">we can answer this for you. You do have some examples but get this list from your</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">legal counsel.</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">How to video: https://youtu.be/kxEh3OBPRUQ</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">A guide to the Legal and Contractual Requirements Register and more details and</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">guidance: https://hightable.io/how-to-create-and-use-a-legal-and-contractual-register/</p>
+</div>
+<div class="pdf-page text-start" id="page-28" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 28 / 71</h6>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Physical and Virtual Asset 
+Register</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">1 Context of Organisation / 5 Physical and Virtual Asset Register</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">You need a physical asset register which is actually a register of every device, both</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">physical and virtual (if you have a VM environment) that can store, process, or</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">transmit data. Of course, here we are looking at things that are in scope as defined</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">in the scope statement. It will also include bring your own devices and user owned</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">equipment that connects. For this we may not control is directly, but we do want to</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">know about it and be able to control what it can access. The spreadsheet is the</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">minimum information requirement. If you can get this information direct from a</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">system, you do not have to also complete the spreadsheet. Being able to generate</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">the reports from the systems is the ideal but if you cannot, the spreadsheet is the</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">way to go. Potentially you will have a hybrid and use a combination.</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">How to video: https://youtu.be/ScQyCcX_q6g</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">A guide to the Physical Asset Register and more details and guidance:</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">https://hightable.io/how-to-create-and-use-asset-register/</h5>
+</div>
+<div class="pdf-page text-start" id="page-29" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 29 / 71</h6>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Data Asset Register</h5>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">1 Context of Organisation / 6 Data Asset Register</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">You need an asset register of all of your data assets. Now, ideally you have this</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">already from your data protection implementations but if not, this template will meet</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">the need. It is based on the GDPR best practice, and each field should be</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">completed.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">You identify your data assets and data stores by reviewing technical documentation,</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">system documentation, process documentation, process mapping, brainstorming</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">and just asking folks. If you have this information already, use that, if not, complete</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">the data asset register.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">You need a data asset register.</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">How to video: https://youtu.be/U17JzWO_UNY</h5>
+</div>
+<div class="pdf-page text-start" id="page-30" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 30 / 71</h6>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Software Licence Assets 
+Register</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">1 Context of Organisation / 7 Software License Assets Register</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">This has always been a requirement but as part of the 2022 update you are now</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">explicitly looking at intellectual property and bringing software licenses directly under</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">that you. You have an updated Intellectual Property Policy that directly references</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">this, and this is a great and simple way to evidence your software licenses. Like</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">everything else, if you already have something, and it meets the standard then you</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">don’t need this, clearly. Don’t duplicate work. But if you don’t have anything, then you</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">will be expected to, and this is a great way to do it. Complete it.</p>
+</div>
+<div class="pdf-page text-start" id="page-31" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 31 / 71</h6>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Statement of Applicability</h5>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">1 Context of Organisation / 8 Statement of Applicability</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">The statement of applicability is the list of controls that apply to your organisation,</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">and it is a core mandatory document. The list of controls is taken from Annex A to</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">the standard, which is also confusingly a standard called ISO 27002. You need to</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">know the control list changed in 2022. You have both control lists as you will need to</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">confirm with your certification body which control set you will be certified against. For</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">now, and best proactive, complete both control sets.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">It is simple to go through and set whether control applies or not, and if not put a</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">compelling reason that is believable to an auditor as to why it does not apply. Set the</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">review dates and consider if you need to make changes to the columns on why you</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">need it.</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">How to video: https://youtu.be/aqFYZ7GPRMg</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">A guide to the Statement of Applicability and more details and guidance:</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">https://hightable.io/statement-of-applicability-iso-27001/</h5>
+</div>
+<div class="pdf-page text-start" id="page-32" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 32 / 71</h6>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Third Party Supplier Register / <br>Contracts / Security <br>Certificates</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">6 Supplier Management / including Third Party Supplier Register</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">In information security we need to secure the supply chain. Our supply chain is one</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">of our biggest risks and potential vulnerabilities. You will identify all the suppliers for</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">the in-scope products and services and list them. You will add in the required details,</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">and you will rank them for importance to your organisation and the assurance you</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">have they are doing the right thing. We don’t want to get into having to send</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">questionnaires and audit companies, so we are going to place reliance on third party</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">ISO 27001 or similar certifications. Guidance in the guidance tab allows you to rank</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">and rate suppliers. For each supplier you need an in-date contract, with security</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">clauses, that covers what you are buying AND you need a copy of the ISO 27001 or</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">equivalent certificate for your assurance. You should be able to show both of these</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">to an auditor.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">If you have neither a contract nor a certificate, go ask for one. If they do not have a</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">certificate, then you need to manage that via risk management by adding to the risk</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">register and following the risk management process. This will likely include following</p>
+</div>
+<div class="pdf-page text-start" id="page-33" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 33 / 71</h6>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">the continual improvement process and adding it to the Incident and Corrective</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Action Log. Make sure there are NO GAPS in the third-party supplier register when</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">you go for certification audit.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">A guide to the Third-Party Supplier registers and more details and guidance:</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">https://hightable.io/third-party-supplier-register/</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">In the folder 01 Information Security Manager Guides is a detailed guide called: How</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">to Third Party Supplier Audit and Review</h5>
+</div>
+<div class="pdf-page text-start" id="page-34" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 34 / 71</h6>
+<h4 class="text-primary mt-3 mb-2">CHECKPOINT 2</h4>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">At this check point you now have</h5>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">• Documented and understood who you are</h5>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">• Documented and understood what you have</h5>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">• Set the scope for the ISO27001 Management System</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">• Selected the first pass of the Annex A controls that apply to you</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">• Linked the information security management system to you</h5>
+</div>
+<div class="pdf-page text-start" id="page-35" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 35 / 71</h6>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Document Your 
+Information Security 
+Management System</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">In the last section you documented information about who you are. Now we are</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">going to link that and tie that to the information security management system and we</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">are going to document what our information security management system is.</p>
+</div>
+<div class="pdf-page text-start" id="page-36" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 36 / 71</h6>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Information Security 
+Objectives</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">2 Information Security Management System / Information Security Objectives</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Objectives are the why. Why do you have the Information Security Management</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">System. Why do you have ISO27001.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Pay attention to the information security objectives. You should not need to change</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">them for a first build but just double check them. You need to ensure that the</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">objectives here are word for word the same in your information security policy and in</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">your management review team meeting minutes that you track each month / set</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">period you decide. Complete this document assigning people and the metrics and</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">measures that you will put in place and track.</p>
+</div>
+<div class="pdf-page text-start" id="page-37" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 37 / 71</h6>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">The Information Security 
+Management System 
+Overview</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">2 Information Security Management System / The Information Security Management</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Overview</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">This document sets a description of the information security management system.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Complete it. Where videos and guides note this document includes Objectives also</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">note these have now moved to their own standalone document as part of the 2022</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">upgrade for ease of management and this document has been updated to set out the</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">process for setting objectives.</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">How to video: https://youtu.be/xpqSsc2qOAg</h5>
+</div>
+<div class="pdf-page text-start" id="page-38" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 38 / 71</h6>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Competency Matrix</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">2 Information Security Management System / Competency Matrix</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">For everyone involved in information security add them to the competency matrix</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">and complete it. That is everyone in the roles and responsibilities matrix, the</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">document tracker, and the accountability matrix as a minimum. If you have a third-</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">party consultant helping, add them too. You are demonstrating that you have the</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">resources with the required skills to operate and manage the information security</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">management system and that you are managing where there are gaps.</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">How to video: https://youtu.be/GjO3xtzUksM</h5>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Information Classification 
+Summary</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">2 Information Security Management System / Information Classification Summary</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">This is a reference document - no action needed other than review and know you</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">have it. It is a summary of the information classification and handling policy, and you</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">will communicate this to all staff as part of the implementation.</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">How to video: https://youtu.be/iqQ5w9lBIDg</h5>
+</div>
+<div class="pdf-page text-start" id="page-39" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 39 / 71</h6>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Information Security 
+Measures Report</h5>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">( ** you have to create this)</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">For the objectives you have defined, you have to decide what you are going to</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">measure. We need to measure and report on a monthly basis metrics that are</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">relevant to us that show that the information security management system is in</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">control. These are most likely going to be out puts from, and the consequence of</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">annex a processes. For example, having patch management processes will likely</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">result in a report of machines that are successfully patched and those that are not.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">This could be one measure. Another example could be the antivirus process which</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">will likely result in a report of viruses that were caught and managed, or not, over a</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">time period.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">It could be machine patching, machine antivirus, staff training - whatever you are</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">measuring create a report that you can populate each month to track your measures.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Make sure each objective has measures you can track, and your report includes</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">them. Keep historical records of the reports.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">These reports are shared and minuted as part of the Management Review Meeting.</p>
+</div>
+<div class="pdf-page text-start" id="page-40" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 40 / 71</h6>
+<h4 class="text-primary mt-3 mb-2">CHECKPOINT 3</h4>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">At this check point you now have</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">• Documented and understood key components of your information security</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">management system</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">• Set out your objectives for the information security management system</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">• Set out what your measures and monitors are going to be</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">• Ensured you have the required competence to run the information security</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">management system on going</h5>
+</div>
+<div class="pdf-page text-start" id="page-41" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 41 / 71</h6>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Document Your 
+Policies</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Using and following the guide: Getting Started – How to Deploy and Implement</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Policies, complete the policy build.</p>
+</div>
+<div class="pdf-page text-start" id="page-42" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 42 / 71</h6>
+<h4 class="text-primary mt-3 mb-2">CHECKPOINT 4</h4>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">At this check point you now have</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">• Documented policies that explain exactly what you do as an organisation for</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">information security</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">• Approved, communicated, and had accepted by staff the information security</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">policies</h5>
+</div>
+<div class="pdf-page text-start" id="page-43" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 43 / 71</h6>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Conduct Your Risk 
+Review</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">ISO 27001 is a risk-based management system with risk management at its heart.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">You need to complete your risk review meeting and complete your risk register and</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">start your active risk management.</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Risk Review Meeting</h5>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">10 Meeting Minutes / Annual Risk Review Meeting - Template</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">The risk review meeting is a risk workshop that you conduct at least annually.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Arrange a meeting with the Management Review Team, invite anyone else that can</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">add value. Work through any risks you have identified in the Context of Organisation</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">document, review the example risks provided and then brainstorm any other risks</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">that are appropriate to you. Minute the meeting and update the risk register.</p>
+</div>
+<div class="pdf-page text-start" id="page-44" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 44 / 71</h6>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Risk Register</h5>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">5 Risk Management / ISMS Risk Register</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Complete the risk register for your organisation. You can review the example risks</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">that are provided to see if they apply. Make sure that:</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">• If you have issues in the Context of Organisation that say they are added to the</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">risk register, that they are added to the risk register.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">• That the risks identified in your risk review workshop meeting are on the risk</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">register</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">You have a copy of the Risk Management Process document for ongoing risk</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">management.</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Supporting Resources</h5>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Document: https://hightable.io/risk-register/</h5>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Document: https://hightable.io/risk-management-policy/</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Document: https://hightable.io/iso-27001-clause-8-2-information-security-risk-<br>assessment-essential-guide/</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Document: https://hightable.io/iso-27001-clause-6-1-3-information-security-<br>risk-treatment/</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Video: https://youtu.be/eZdtSJzjNKo</h5>
+</div>
+<div class="pdf-page text-start" id="page-45" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 45 / 71</h6>
+<h4 class="text-primary mt-3 mb-2">CHECKPOINT 5</h4>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">At this check point you now have</h5>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">• Conducted your risk review</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">• Updated your information security management as required based on the risk</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">reviews</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">• Understood exactly what risks you are managing with the controls and risk</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">management plans in place</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">• Effectively managing risk and able to communicate your risks</p>
+</div>
+<div class="pdf-page text-start" id="page-46" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 46 / 71</h6>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Create Your Plans</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">We are going to plan and show that we have planned. Planning is part of managing.</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Audit Plan</h5>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">4 Plans and Logs / Audit Plan</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">You have to audit everything at least once annually and definitely before the</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">certification audit. Plan your audits and document them including 12 months in</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">advance. Be sure that everything is audited at least once, and some areas may need</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">auditing more than once based on risk. You can do small audits each month or one /</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">two large audits a year. Plan what is right for you and your business. Once planned</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">ensure you follow the plan and conduct the audits.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Consider, if you find a non-conformity that goes into the continual improvement</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">process and is entered on the incident and corrective action log for managing that it</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">is likely that you would then schedule an audit of that area at a future date to check</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">that the corrective action was effective. I would check this an auditor. This is not a</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">consideration per se for a first build and certification audit, but it can be.</p>
+</div>
+<div class="pdf-page text-start" id="page-47" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 47 / 71</h6>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Communication Plan</h5>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">4 Plans and Logs / Communication Plan</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">You have to communicate, plan and evidence it. Plan your communications and</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">document them including 12 months in advance. Consider different communication</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">types. Your meetings are a form of communication so include them (Management</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Review Meeting, Security Ops Meeting, Risk Review Meeting, Business Continuity</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">meetings for example).</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">An auditor will check the plan and for complete communications expect to see</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">evidence that it was completed. This can be meeting minutes, copies of emails,</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">screenshots of SharePoint / Intranet posts.</p>
+</div>
+<div class="pdf-page text-start" id="page-48" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 48 / 71</h6>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Information Security 
+Management System Plan</h5>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">4 Plans and Logs / ISMS Management Plan</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">This is now an explicit requirement of the ISO27001 standard as part of the 2022</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">update to plan the changes to the management system. It has always been done but</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">we now evidence that we do it for audit purposes so complete the plan of when you</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">will make the operational changes to the ISMS.</p>
+</div>
+<div class="pdf-page text-start" id="page-49" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 49 / 71</h6>
+<h4 class="text-primary mt-3 mb-2">CHECKPOINT 6</h4>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">At this check point you now have</h5>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">• Put in place your planning for the year</h5>
+</div>
+<div class="pdf-page text-start" id="page-50" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 50 / 71</h6>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Train Everyone.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">You need to train everyone on at least on basic information security and data</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">protection and you need to evidence that they understood and accepted it. This is</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">one place where a tool will do the heavy lifting for you as they come with prebuilt</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">modules, have tests and quizzes built it to demonstrate understanding and come</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">with reports that show who has completed the training. You should make sure that</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">everyone has completed the basic training before the certification audit, and you</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">should plan in additional training for the next 12 months. Remember that the basic</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">training should be conducted and evidenced at least annually.</p>
+</div>
+<div class="pdf-page text-start" id="page-51" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 51 / 71</h6>
+<h4 class="text-primary mt-3 mb-2">CHECKPOINT 7</h4>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">At this check point you now have</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">• Trained and can evidence that you have trained everyone on information</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">security and data protection</h5>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">• Everyone has completed the training</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">• Set a plan for the future training requirements that you can evidence and show</p>
+</div>
+<div class="pdf-page text-start" id="page-52" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 52 / 71</h6>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Implement and Test 
+Business Continuity</h5>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">9 Business Continuity / All documents</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">You need to implement the business continuity and disaster recovery. The</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">documents here are self-explanatory. Business continuity is technically a standard in</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">its own right called ISO 22301 but for now, complete the documents. You then need</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">to run a test and evidence that you have keeping records.</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Business Impact Assessment</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Document your systems, locations and teams and follow the guide to prioritise them.</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Business Impact Analysis Exec 
+Summary</h5>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Summaries your business impact assessment in a nice summary</h5>
+</div>
+<div class="pdf-page text-start" id="page-53" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 53 / 71</h6>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Business Continuity 
+Objectives and Strategy</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Set the objectives and strategy for your business continuity.</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Business Continuity Plan</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Create your business continuity plan and put in place disaster recovery documents.</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Disaster Recovery Scenario 
+Plans</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Work out common scenarios that may occur that would impact your business and its</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">ability to operate and document what they might be, and the plans associated.</p>
+</div>
+<div class="pdf-page text-start" id="page-54" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 54 / 71</h6>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Disaster Recovery Tests</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Conduct tests of the scenarios recording evidence of the test. Evidence may be</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">screen shots, screen recordings or output reports from systems. You have to have</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">tested before going for certification.</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Business Continuity Desk Top 
+Test</h5>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">9 Business Continuity / Business Continuity Desk Top Test</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Conduct a desk top exercise that tests what the business will do in the face of a</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">significant event.</p>
+<h4 class="text-primary mt-3 mb-2">CHECKPOINT 8</h4>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">At this check point you now have</h5>
+</div>
+<div class="pdf-page text-start" id="page-55" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 55 / 71</h6>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">• Implemented, tested, and can evidenced Business Continuity that shows what</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">the business is doing in the event of a significant event</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">• Implemented, tested, and can evidenced Disaster Recovery that shows what</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">specific functions and / or technologies are doing in the event of a significant</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">event for recovery.</p>
+</div>
+<div class="pdf-page text-start" id="page-56" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 56 / 71</h6>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Implement Your 
+Operational Processes</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">You need to write your operational processes. This is something that we cannot pre</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">do for you as every business is different. We cannot write your software</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">development process, or your HR hiring processes, or your HR off boarding, or your</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">change because if we did, we would be telling you how to run your business. And</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">you would just argue with us that what we were telling you was wrong, and you could</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">not do it. Which would be correct. As you are all so very, very different. What you</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">have are the policies on what you should do and the controls in the standard that set</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">out what is expected of you but for the Annex A controls it is now time for you to</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">write down HOW you do it and evidence it.</p>
+</div>
+<div class="pdf-page text-start" id="page-57" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 57 / 71</h6>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Operations Security Manual</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">The Operations Security Manual is just one way to skin the cat. Smaller businesses</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">like to have all of the processes and procedures in one document for ease. Some</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">like to have separate documents for each process. And some like a hybrid approach.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">All of these are valid. You are not being measured here on the structure of your</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">documents. Set them out in a way that works best for you.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">The Operations Manual has prepopulated headings for common processes. You can</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">use it. Or not use it.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">You would need to add / remove from that list of processes. Then you need to write</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">the how for how your processes work.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Tip: The policy documents say what you do so working through the policies you can</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">write the processes for how you do it. This is down to your business and is</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">straightforward.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Write simple process steps of what you do do, not what you think someone wants to</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">hear. You will be audited on what you say you do.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">The auditor will read the process and then say - show me that you do this.</p>
+</div>
+<div class="pdf-page text-start" id="page-58" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 58 / 71</h6>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Always include at least one exceptions step in your processes. An exception step is</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">what you do if something common does not work. Imaging if a HR background check</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">came back and failed. What are the process steps if it fails? Often these simple</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">exceptions are missed, and auditor will easily pick up on it.</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Implement and Evidence 
+Operational Processes</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Once the process is written, then you need to technically implement it. This may or</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">may not take the most time. Implement each process. Then you need to be able to</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">evidence the process before you do the internal audit and definitely before the</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">external certification audit.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Implement and evidence the operation of operational processes.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">This is where you MAY benefit from getting some expert help to fast track and save</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">you some money.</p>
+</div>
+<div class="pdf-page text-start" id="page-59" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 59 / 71</h6>
+<h4 class="text-primary mt-3 mb-2">CHECKPOINT 9</h4>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">At this check point you now have</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">• Documented our annex a / business and operational processes</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">• Put in place the appropriate measures and monitors to ensure and evidence</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">those processes are operating effectively</h5>
+</div>
+<div class="pdf-page text-start" id="page-60" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 60 / 71</h6>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Conduct Your Internal 
+Audit</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">You need to have conducted an internal audit before you go for certification. There</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">are guidelines that the audit should be conducted by someone independent of the</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">area being audited. Often people use outside resource to run their internal audit</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">program. Either way, conduct your audit, share the results and minute with the</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">management review team. Ideally you will have no nonconformities as you have</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">done a clean build, and everything should be working tickety boo.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">01 - Information Security Manager Guides / How to Conduct an Internal Audit</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Conduct your audit and follow the document:  How to Conduct an Internal Audit</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Guide: https://hightable.io/how-to-conduct-an-iso-27001-internal-audit/</p>
+</div>
+<div class="pdf-page text-start" id="page-61" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 61 / 71</h6>
+<h4 class="text-primary mt-3 mb-2">CHECKPOINT 10</h4>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">At this check point you now have</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">• Had independent verification that the Information Security Management</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">System is implemented and operating effectively</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">• Had independent verification that the Annex A / business process are</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">implemented and operating effectively</h5>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">• Produced audit reports</h5>
+</div>
+<div class="pdf-page text-start" id="page-62" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 62 / 71</h6>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Hold Your 
+Management Review 
+Meeting</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">It may well be that you have been running management review meetings all this time</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">during the build phase. That is the ideal. That is great. Pat self on back. Now is time</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">to hold the first review meeting that we will use to formalise and sign off the</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">mandatory aspects of the Information Security Management System.</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Management Review 
+Meeting ONE</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Create a folder for the management review meeting.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Create the management review meeting agenda from the template.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">In the agenda, in the section - documents relevant to meeting - list ALL the</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">documents in the management system - all the documents here.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Create an agenda item for 'Review and Sign Off ISMS documents'.</p>
+</div>
+<div class="pdf-page text-start" id="page-63" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 63 / 71</h6>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Share the location of the documents before the meeting with the management</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">review team and ask them to review them before the meeting.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">In the meeting walk through them / seek approval that everyone agrees with them,</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">and they can be signed off.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">This includes the audit results and incident and corrective actions log.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Be sure to include your measures and update the section on objectives.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">You will clearly have everything for the first pass - policies, risk register, plans ...</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">everything.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">At the conclusion of this meeting, you set all documents to version 1, and you set the</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">last review date to the date of this meeting, and you set the version control to include</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">the update that the document was reviewed and signed off at the management</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">review meeting (and you include the date of it).</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">This is a fair chunk of admin, copy and paste but it gets you set for a stable version 1</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">of the ISMS, and you are Stage 1 ready and ISO 27001 certification ready.</p>
+</div>
+<div class="pdf-page text-start" id="page-64" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 64 / 71</h6>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Minute the meeting and keep a record. Now is the time to update and complete your</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">document tracker document.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">You have a document called: How to Conduct A Management Review Team</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Meeting. Follow it.</p>
+</div>
+<div class="pdf-page text-start" id="page-65" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 65 / 71</h6>
+<h4 class="text-primary mt-3 mb-2">CHECKPOINT 11</h4>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">At this check point you now have</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">• Had a mandatory management review meeting and followed the structured</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">agenda</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">• Used the management review meeting as a mechanism to sign off the</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">information security management system and minuted the meeting and</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">decisions made.</p>
+</div>
+<div class="pdf-page text-start" id="page-66" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 66 / 71</h6>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Communicate Your <br>New Information <br>Security Management <br>System</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Once you have signed of and set the baseline version control you are going to</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">publish the documents and communicate to the business that they exist and where</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">they are. Update your communication plan to reflect this.</p>
+</div>
+<div class="pdf-page text-start" id="page-67" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 67 / 71</h6>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Operate Your 
+Information Security 
+Management System</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">We will cover in another guide how to manage the information security management</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">system day in day out but in basic terms you will operate the processes you have</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">implemented. You will run your management review meetings, review your</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">measures, conduct your internal audits based on the plan, run your incident</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">management process, run your continual improvement process.</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Prepare To Be Audited</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">These are some high-level considerations before you go for audit. The audit is down</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">to the auditor auditing you. You get good ones and bad ones. It is the luck of the</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">draw.</p>
+</div>
+<div class="pdf-page text-start" id="page-68" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 68 / 71</h6>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Consider when you know the auditor’s name checking them out on LinkedIn to get a</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">feel for what their background is. Whatever it is, as a rule, that is what they will go to</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">town on come the audit. Do they have a software development background, get your</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">software development house in tip top order. Do they have a GDPR background?</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Then you better be sure your Data Protection is top notch. Networking background?</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">... you get the idea.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Ensure all your documents are up to date, that the version control matches, that all</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">documents have been updated to show as a minimum a review in the last 12</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">months.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Ensure your processes are operating as expected and even though you have done,</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">and internal audit now is a good time to double check before the auditor comes.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Remember the audit is show and tell, don’t trip yourself up by not checking and</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">doubling checking before they come.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Ensure that those being audited are aware that they answer the questions asked and</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">do not offer up any additional information that may get you in hot water. An auditor</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">likes to pick a thread and watch in unravel. Do not give them threads to pluck.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Ensure that close to the audit you once again communicate to everybody, especially</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">those being audited.</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Where the information security policies are</h5>
+</div>
+<div class="pdf-page text-start" id="page-69" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 69 / 71</h6>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">How they raise and incident</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Who is responsible for information security and who they would go to</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Check that the machines of those being audited are patched, have up to date</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">antivirus. Check and clear download folders and trash / waste bins. Have clean</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">desktops.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Now is a good time to go into key systems and check admin accounts. Yes, you</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">have done it, but do it again. Is there anyone in there that has left? Are there any</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">generic accounts that should not be there?</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">If you have an office walk the floor and make sure you meet your clear desk policy.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Lock confidential data away, tidy up, don’t have things that could raise questions</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">lying around.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Make sure that you meet the legal requirements you say you do. Here are common</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">things an auditor will check</h5>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">• The cookie policy on your website</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">• They will run tracker checks on your website and see your policy matches</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">• They will check data protection registers such as the ICO website to see you</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">are registered</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">• They will check fire extinguishers to check they are checked and in date</p>
+</div>
+<div class="pdf-page text-start" id="page-70" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 70 / 71</h6>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">• They may check things like PAT testing of devices</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">• If you have them, they will check printer areas for print outs left around</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">• If you have them, they will check confidential waste bins, make sure the waste</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">is IN them</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">• They will check things that you think, and you are right, are not relevant. If it is</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">a law or regulation, it is fair game.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">There are more tips, but these are the most common. Remember, you are PAYING</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">THEM to audit you. They do not want you to fail. As a rule. So be confident, you</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">have got this.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">The worst case is they raise some issues and give you time to fix and then issue the</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">certificate.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">You basically have to have nothing in place and not be doing any of this guide and</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">toolkit to fail. You are doing it, so, be cool.</p>
+<h5 class="text-dark mt-2 mb-2 font-weight-bold">Conclusion</h5>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">You have now completed the build of your information security management system.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">You have branded the pack and made it your own. You have included and recorded</p>
+</div>
+<div class="pdf-page text-start" id="page-71" style="border: 1px solid #e0e0e0; margin-bottom: 30px; padding: 40px; border-radius: 8px; background: white; box-shadow: 0 4px 6px rgba(0,0,0,0.05);">
+<h6 class="text-muted text-end border-bottom pb-2 mb-4">Página 71 / 71</h6>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">key information. You have created policies that say what you do, if not just yet how</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">you to do it.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">As you move forward towards certification you are now going to build on the</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">information security management system.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">As with everything you can reach out to us for ad hoc guidance, adhoc pre checking,</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">adhoc taking the audit guidance – whatever you need. If you need help – ask. We bill</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">in half day blocks. We are here for you.</p>
+<p class="mb-3 lead" style="font-size: 1.1rem; line-height: 1.6;">Good Luck. You’ve got <br>this.</p>
+</div>
+</div>

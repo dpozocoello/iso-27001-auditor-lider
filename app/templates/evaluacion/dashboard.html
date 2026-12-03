@@ -1,0 +1,178 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container my-5">
+    <div class="row">
+        <div class="col-12">
+            <h1 class="mb-4">
+                <i class="fas fa-tachometer-alt"></i> Dashboard - ISO 27001:2022
+            </h1>
+        </div>
+    </div>
+
+    <!-- Botones Nueva Evaluación (Foundation + Auditor Líder) -->
+    <div class="row g-4 mb-4">
+        <div class="col-lg-6">
+            <div class="card text-white shadow-lg h-100 border-0" style="background: linear-gradient(135deg, #0b1b3a 0%, #1d5ca8 100%);">
+                <div class="card-body text-center py-4 d-flex flex-column justify-content-between">
+                    <div>
+                        <span class="badge bg-warning text-dark mb-2">CERTIPROF I27001F™ · SYLLABUS V072026</span>
+                        <h3 class="mb-2 fw-bold"><i class="fas fa-layer-group me-2"></i>ISO 27001 Foundation</h3>
+                        <p class="mb-3 opacity-90">40 preguntas | 60 minutos | ≥70% para aprobar<br><small>Fundamentos, Cláusulas 4–10 y Anexo A (93 controles)</small></p>
+                    </div>
+                    <div class="d-flex justify-content-center gap-2 flex-wrap">
+                        <a href="{{ url_for('evaluacion.nueva_evaluacion', modalidad='foundation') }}" class="btn btn-light fw-bold px-4">
+                            <i class="fas fa-play-circle text-primary"></i> Iniciar Examen Foundation
+                        </a>
+                        <a href="{{ url_for('capacitacion.foundation') }}" class="btn btn-outline-light px-3">
+                            <i class="fas fa-book-open"></i> Estudiar Temario
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-6">
+            <div class="card bg-primary text-white shadow-lg h-100 border-0">
+                <div class="card-body text-center py-4 d-flex flex-column justify-content-between">
+                    <div>
+                        <span class="badge bg-light text-primary mb-2">PECB / IRCA · AUDITOR LÍDER</span>
+                        <h3 class="mb-2 fw-bold"><i class="fas fa-user-shield me-2"></i>ISO 27001 Auditor Líder</h3>
+                        <p class="mb-3 opacity-90">100 preguntas | 120 minutos | ≥70% para aprobar<br><small>Cláusulas 4–10, Casos de Estudio e ISO 19011</small></p>
+                    </div>
+                    <div class="d-flex justify-content-center gap-2 flex-wrap">
+                        <a href="{{ url_for('evaluacion.nueva_evaluacion', modalidad='lead_auditor') }}" class="btn btn-light fw-bold px-4">
+                            <i class="fas fa-play-circle text-primary"></i> Iniciar Examen Auditor Líder
+                        </a>
+                        <a href="{{ url_for('capacitacion.index') }}" class="btn btn-outline-light px-3">
+                            <i class="fas fa-graduation-cap"></i> Capacitación
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Estadísticas -->
+    <div class="row mb-4">
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fas fa-list-ol fa-2x text-primary mb-2"></i>
+                    <h4 class="mb-0">{{ stats.total }}</h4>
+                    <small class="text-muted">Evaluaciones Totales</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fas fa-trophy fa-2x text-warning mb-2"></i>
+                    <h4 class="mb-0">{{ '%.1f' | format(stats.mejor_puntaje) }}%</h4>
+                    <small class="text-muted">Mejor Puntaje</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fas fa-chart-line fa-2x text-info mb-2"></i>
+                    <h4 class="mb-0">{{ '%.1f' | format(stats.promedio) }}%</h4>
+                    <small class="text-muted">Promedio General</small>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body text-center">
+                    <i class="fas fa-percentage fa-2x text-success mb-2"></i>
+                    <h4 class="mb-0">{{ '%.0f' | format(stats.tasa_aprobacion) }}%</h4>
+                    <small class="text-muted">Tasa Aprobación</small>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Historial Reciente -->
+    <div class="row">
+        <div class="col-12">
+            <div class="card shadow-sm">
+                <div class="card-header bg-white">
+                    <h5 class="mb-0"><i class="fas fa-history"></i> Evaluaciones Recientes</h5>
+                </div>
+                <div class="card-body">
+                    {% if evaluaciones %}
+                    <div class="table-responsive">
+                        <table class="table table-hover align-middle">
+                            <thead>
+                                <tr>
+                                    <th>Fecha</th>
+                                    <th>Modalidad</th>
+                                    <th>Puntaje</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for eval in evaluaciones %}
+                                <tr>
+                                    <td>{{ eval.fecha_evaluacion.strftime('%d/%m/%Y %H:%M') }}</td>
+                                    <td>
+                                        {% if eval.es_foundation %}
+                                        <span class="badge bg-info text-dark">Foundation (I27001F™)</span>
+                                        {% else %}
+                                        <span class="badge bg-primary">Auditor Líder</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if eval.porcentaje %}
+                                        <strong>{{ '%.1f' | format(eval.porcentaje) }}%</strong>
+                                        ({{ eval.preguntas_correctas }}/{{ eval.preguntas_totales }})
+                                        {% else %}
+                                        <span class="text-muted">En progreso</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if eval.estado == 'Aprobada' %}
+                                        <span class="badge bg-success">APROBADO</span>
+                                        {% elif eval.estado == 'Reprobada' %}
+                                        <span class="badge bg-danger">REPROBADO</span>
+                                        {% else %}
+                                        <span class="badge bg-warning">{{ eval.estado }}</span>
+                                        {% endif %}
+                                    </td>
+                                    <td>
+                                        {% if eval.esta_finalizada %}
+                                        <a href="{{ url_for('evaluacion.resultado', id=eval.id_evaluacion) }}"
+                                            class="btn btn-sm btn-primary">
+                                            <i class="fas fa-eye"></i> Ver
+                                        </a>
+                                        {% else %}
+                                        <a href="{{ url_for('evaluacion.realizar', id=eval.id_evaluacion) }}"
+                                            class="btn btn-sm btn-warning">
+                                            <i class="fas fa-play"></i> Continuar
+                                        </a>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="text-center mt-3">
+                        <a href="#" class="btn btn-outline-primary">
+                            <i class="fas fa-list"></i> Ver Todas
+                        </a>
+                    </div>
+                    {% else %}
+                    <div class="text-center py-5 text-muted">
+                        <i class="fas fa-inbox fa-3x mb-3"></i>
+                        <p>No has realizado ninguna evaluación aún</p>
+                        <p>¡Comienza tu primera evaluación ahora!</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

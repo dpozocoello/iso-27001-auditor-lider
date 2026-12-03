@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container my-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0"><i class="fas fa-clipboard-check"></i> Nueva Evaluación</h3>
+                </div>
+                <div class="card-body p-5">
+                    <h4 class="mb-4">Instrucciones</h4>
+                    <ul class="list-unstyled">
+                        <li class="mb-3"><i class="fas fa-check-circle text-success"></i> 
+                            <strong>{{ total_preguntas }} preguntas</strong> de opción múltiple
+                        </li>
+                        <li class="mb-3"><i class="fas fa-clock text-warning"></i> 
+                            <strong>{{ tiempo_minutos }} minutos</strong> de duración
+                        </li>
+                        <li class="mb-3"><i class="fas fa-trophy text-primary"></i> 
+                            <strong>≥ {{ porcentaje_aprobacion }}%</strong> para aprobar
+                        </li>
+                        <li class="mb-3"><i class="fas fa-save text-info"></i> 
+                            Tus respuestas se guardan automáticamente
+                        </li>
+                    </ul>
+                    <div class="alert alert-warning">
+                        <i class="fas fa-exclamation-triangle"></i> 
+                        Una vez iniciada, el timer comenzará inmediatamente.
+                    </div>
+                    <form method="POST" class="mt-4">
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-primary btn-lg">
+                                <i class="fas fa-play-circle"></i> Comenzar Evaluación
+                            </button>
+                            <a href="{{ url_for('evaluacion.dashboard') }}" class="btn btn-outline-secondary">
+                                <i class="fas fa-arrow-left"></i> Volver
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

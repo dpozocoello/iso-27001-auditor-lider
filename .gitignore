@@ -1,0 +1,24 @@
+# Entorno virtual y caché de Python
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+*.pyd
+
+# Temporales de compilación PyInstaller (se mantiene dist/ISO27001_Portal.exe)
+build/
+
+# Logs y salidas locales
+logs/
+resultados/
+*.log
+
+# Configuración local de editor / SO
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+.env

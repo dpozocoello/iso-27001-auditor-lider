@@ -1,0 +1,773 @@
+{% extends "base.html" %}
+
+{% block extra_css %}
+<style>
+    .foundation-hero {
+        background: linear-gradient(135deg, #0b1b3a 0%, #153a6e 60%, #1d5ca8 100%);
+        color: #fff;
+        border-radius: 12px;
+    }
+    .foundation-badge-gold {
+        background-color: #e8c99b;
+        color: #0b1b3a;
+        font-weight: 700;
+    }
+    .modulo-card {
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        border-radius: 10px;
+    }
+    .modulo-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 22px rgba(11, 27, 58, 0.12) !important;
+    }
+    .modulo-num {
+        width: 42px;
+        height: 42px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 10px;
+        font-weight: 700;
+        font-size: 0.95rem;
+    }
+    .flashcard-box {
+        min-height: 220px;
+        cursor: pointer;
+        border: 2px solid #0d6efd;
+        border-radius: 12px;
+        transition: all 0.25s ease;
+    }
+    .flashcard-box:hover {
+        box-shadow: 0 8px 20px rgba(13, 110, 253, 0.15);
+    }
+    .control-row.nuevo-2022 {
+        border-left: 4px solid #fd7e14;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <!-- Selector de Ruta de Certificación -->
+    <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+        <div class="btn-group" role="group" aria-label="Selector de certificación">
+            <a href="{{ url_for('capacitacion.foundation') }}" class="btn btn-primary active fw-bold">
+                <i class="fas fa-layer-group me-1"></i> ISO 27001 Foundation ({{ meta.codigo }})
+            </a>
+            <a href="{{ url_for('capacitacion.index') }}" class="btn btn-outline-primary">
+                <i class="fas fa-user-shield me-1"></i> ISO 27001 Auditor Líder
+            </a>
+        </div>
+        <a href="{{ url_for('evaluacion.nueva_evaluacion', modalidad='foundation') }}" class="btn btn-success fw-bold shadow-sm">
+            <i class="fas fa-play-circle me-1"></i> Simulador Examen Foundation (40 preg. / 60 min)
+        </a>
+    </div>
+
+    <!-- Hero Banner Syllabus -->
+    <div class="foundation-hero p-4 p-md-5 mb-4 shadow">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-8">
+                <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+                    <span class="badge foundation-badge-gold px-3 py-2">{{ meta.organismo }} {{ meta.codigo }}</span>
+                    <span class="badge bg-light text-dark px-3 py-2">Syllabus {{ meta.syllabus_version }}</span>
+                    <span class="badge bg-info text-dark px-3 py-2">Vigencia: {{ meta.vigencia }}</span>
+                </div>
+                <h1 class="fw-bold mb-2"><i class="fas fa-shield-alt me-2"></i>{{ meta.nombre }}</h1>
+                <p class="mb-3 opacity-90">{{ meta.introduccion }}</p>
+                <div class="row g-2 small">
+                    {% for obj in meta.objetivos %}
+                    <div class="col-md-6">
+                        <i class="fas fa-check-circle text-warning me-1"></i> {{ obj }}
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="card bg-white text-dark border-0 shadow-sm">
+                    <div class="card-body">
+                        <h6 class="text-primary fw-bold border-bottom pb-2 mb-3">
+                            <i class="fas fa-tasks me-1"></i> Tu Progreso Foundation
+                        </h6>
+                        <div class="d-flex justify-content-between small mb-1">
+                            <span>Módulos completados</span>
+                            <strong id="foundation-progress-count">0 / {{ modulos|length }}</strong>
+                        </div>
+                        <div class="progress mb-3" style="height: 18px;">
+                            <div id="foundation-progress-bar" class="progress-bar bg-success" role="progressbar" style="width: 0%;">0%</div>
+                        </div>
+                        <ul class="list-unstyled small mb-3 text-muted">
+                            <li><i class="fas fa-check text-success me-1"></i> <strong>Requisitos previos:</strong> Ninguno</li>
+                            <li><i class="fas fa-book text-primary me-1"></i> <strong>Temario:</strong> 10 módulos + Anexo A (93)</li>
+                            <li><i class="fas fa-tools text-warning me-1"></i> <strong>Práctica:</strong> 5 talleres + 90 términos</li>
+                            <li><i class="fas fa-certificate text-info me-1"></i> <strong>Examen:</strong> {{ meta.examen.preguntas }} preg. | {{ meta.examen.duracion_minutos }} min | ≥{{ meta.examen.porcentaje_aprobacion }}%</li>
+                        </ul>
+                        <a href="{{ url_for('evaluacion.nueva_evaluacion', modalidad='foundation') }}" class="btn btn-primary w-100 btn-sm fw-bold">
+                            <i class="fas fa-graduation-cap me-1"></i> Practicar Examen Foundation
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pestañas Principales -->
+    <ul class="nav nav-pills nav-fill bg-white p-2 rounded shadow-sm mb-4 border" id="foundationTabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active fw-bold" id="tab-temario" data-bs-toggle="pill" data-bs-target="#pane-temario" type="button" role="tab">
+                <i class="fas fa-book-open me-1"></i> Temario Oficial ({{ modulos|length }})
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link fw-bold" id="tab-diapositivas" data-bs-toggle="pill" data-bs-target="#pane-diapositivas" type="button" role="tab">
+                <i class="fas fa-chalkboard-teacher me-1"></i> Diapositivas Capacitador ({{ paquetes_slides|length }})
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link fw-bold" id="tab-anexoa" data-bs-toggle="pill" data-bs-target="#pane-anexoa" type="button" role="tab">
+                <i class="fas fa-list-check me-1"></i> Anexo A (93 Controles)
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link fw-bold" id="tab-talleres" data-bs-toggle="pill" data-bs-target="#pane-talleres" type="button" role="tab">
+                <i class="fas fa-tools me-1"></i> Talleres Prácticos ({{ talleres|length }})
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link fw-bold" id="tab-glosario" data-bs-toggle="pill" data-bs-target="#pane-glosario" type="button" role="tab">
+                <i class="fas fa-spell-check me-1"></i> Glosario ({{ glosario|length }} Términos)
+            </button>
+        </li>
+    </ul>
+
+    <div class="tab-content" id="foundationTabsContent">
+        <!-- ================= PESTAÑA 1: TEMARIO (10 MÓDULOS + CONCLUSIONES) ================= -->
+        <div class="tab-pane fade show active" id="pane-temario" role="tabpanel">
+            <div class="row g-4">
+                {% for m in modulos %}
+                <div class="col-md-6 col-lg-4">
+                    <div class="card modulo-card shadow-sm h-100 border-0">
+                        <div class="card-body d-flex flex-column">
+                            <div class="d-flex justify-content-between align-items-start mb-2">
+                                <span class="modulo-num bg-{{ m.color }} text-white">{{ m.numero }}</span>
+                                <div class="form-check">
+                                    <input class="form-check-input modulo-check" type="checkbox" id="chk-{{ m.id }}" data-modulo-id="{{ m.id }}">
+                                    <label class="form-check-label small text-muted" for="chk-{{ m.id }}">Completado</label>
+                                </div>
+                            </div>
+                            <span class="badge bg-light text-secondary border align-self-start mb-2">{{ m.clausula }}</span>
+                            <h5 class="card-title fw-bold text-dark mb-1">
+                                <i class="fas {{ m.icono }} text-{{ m.color }} me-1"></i> {{ m.titulo }}
+                            </h5>
+                            <p class="card-text small text-muted mb-3">{{ m.subtitulo }}</p>
+                            <ul class="small text-secondary ps-3 mb-auto">
+                                {% for sub in m.subtemas %}
+                                <li class="mb-1">{{ sub }}</li>
+                                {% endfor %}
+                            </ul>
+                            <div class="d-grid gap-2 mt-3 pt-2 border-top">
+                                <a href="{{ url_for('capacitacion.foundation_modulo', modulo_id=m.id) }}" class="btn btn-outline-{{ m.color }} btn-sm fw-bold">
+                                    <i class="fas fa-book-reader me-1"></i> Estudiar Módulo y Apuntes
+                                </a>
+                                <div class="btn-group btn-group-sm" role="group">
+                                    <a href="{{ url_for('capacitacion.foundation_presentacion', modulo_id=m.id) }}" class="btn btn-dark" title="Presentar diapositivas online con Guía del Capacitador">
+                                        <i class="fas fa-tv me-1"></i> Diapositivas
+                                    </a>
+                                    <a href="{{ url_for('capacitacion.descargar_diapositivas', modulo_id=m.id, formato='pptx') }}" class="btn btn-warning text-dark fw-bold" title="Descargar PowerPoint con Notas del Capacitador">
+                                        <i class="fas fa-file-powerpoint"></i> PPTX
+                                    </a>
+                                    <a href="{{ url_for('capacitacion.descargar_diapositivas', modulo_id=m.id, formato='pdf', guia=1) }}" class="btn btn-danger fw-bold" title="Descargar PDF con Guía del Capacitador">
+                                        <i class="fas fa-file-pdf"></i> PDF
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- ================= PESTAÑA: DIAPOSITIVAS PARA CAPACITAR (11 PAQUETES) ================= -->
+        <div class="tab-pane fade" id="pane-diapositivas" role="tabpanel">
+            <div class="card border-0 shadow-sm mb-4" style="background: linear-gradient(135deg, #fffbeb 0%, #eff6ff 100%); border-left: 5px solid #0b1b3a !important;">
+                <div class="card-body d-flex flex-wrap justify-content-between align-items-center gap-3">
+                    <div>
+                        <h5 class="fw-bold text-primary mb-1">
+                            <i class="fas fa-chalkboard-teacher me-2"></i>Kit de Diapositivas para Capacitadores ISO 27001 Foundation (I27001F™)
+                        </h5>
+                        <p class="small text-muted mb-0">
+                            <strong>11 paquetes completos</strong> (1 por módulo del Syllabus V072026). Cada paquete incluye <strong>gráfica didáctica propia</strong>, <strong>ejemplos prácticos reales</strong> y <strong>Guía del Capacitador</strong> (tiempos, guion, preguntas dinamizadoras y tips de examen) en notas nativas de PowerPoint (.pptx) y panel integrado en PDF.
+                        </p>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="{{ url_for('capacitacion.descargar_todas_diapositivas', formato='pptx') }}" class="btn btn-warning text-dark fw-bold btn-sm shadow-sm">
+                            <i class="fas fa-file-archive me-1"></i> Descargar los 11 PPTX (ZIP)
+                        </a>
+                        <a href="{{ url_for('capacitacion.descargar_todas_diapositivas', formato='pdf', guia=1) }}" class="btn btn-danger fw-bold btn-sm shadow-sm">
+                            <i class="fas fa-file-archive me-1"></i> Descargar los 11 PDF + Guía (ZIP)
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                {% for p in paquetes_slides %}
+                <div class="col-md-6 col-lg-4">
+                    <div class="card modulo-card shadow-sm h-100 border-0 overflow-hidden">
+                        <div class="position-relative bg-light border-bottom" style="height: 175px; overflow: hidden;">
+                            <img src="{{ url_for('static', filename='capacitacion/slides_img/' ~ p.grafica_key ~ '.png') }}"
+                                 alt="{{ p.grafica_titulo }}" class="w-100 h-100" style="object-fit: cover;">
+                            <span class="badge bg-dark position-absolute top-0 start-0 m-2 px-2 py-1">Paquete {{ p.paquete_num }}</span>
+                            <span class="badge bg-warning text-dark position-absolute top-0 end-0 m-2 px-2 py-1">{{ p.slides|length }} láminas · {{ p.duracion_total }}</span>
+                        </div>
+                        <div class="card-body d-flex flex-column">
+                            <span class="badge bg-light text-secondary border align-self-start mb-2">{{ p.clausula }}</span>
+                            <h6 class="fw-bold text-dark mb-1">{{ p.titulo }}</h6>
+                            <p class="small text-muted mb-2">{{ p.objetivo_capacitacion }}</p>
+                            <div class="small text-success mb-3 mt-auto">
+                                <i class="fas fa-check-circle me-1"></i> Gráfica didáctica + Ejemplo práctico + Guía del Capacitador
+                            </div>
+                            <div class="d-grid gap-2">
+                                <a href="{{ url_for('capacitacion.foundation_presentacion', modulo_id=p.modulo_id) }}" class="btn btn-primary btn-sm fw-bold">
+                                    <i class="fas fa-play me-1"></i> Presentar Online (con Guía)
+                                </a>
+                                <div class="d-flex gap-2">
+                                    <a href="{{ url_for('capacitacion.descargar_diapositivas', modulo_id=p.modulo_id, formato='pptx') }}" class="btn btn-outline-warning text-dark btn-sm fw-bold flex-fill">
+                                        <i class="fas fa-file-powerpoint me-1"></i> PPTX
+                                    </a>
+                                    <a href="{{ url_for('capacitacion.descargar_diapositivas', modulo_id=p.modulo_id, formato='pdf', guia=1) }}" class="btn btn-outline-danger btn-sm fw-bold flex-fill">
+                                        <i class="fas fa-file-pdf me-1"></i> PDF + Guía
+                                    </a>
+                                    <a href="{{ url_for('capacitacion.descargar_diapositivas', modulo_id=p.modulo_id, formato='pdf', guia=0) }}" class="btn btn-outline-secondary btn-sm" title="PDF Solo Diapositivas (para entregar al alumno)">
+                                        <i class="fas fa-user-graduate"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- ================= PESTAÑA 2: ANEXO A (93 CONTROLES 2022) ================= -->
+        <div class="tab-pane fade" id="pane-anexoa" role="tabpanel">
+            <div class="card shadow-sm border-0 mb-4">
+                <div class="card-body">
+                    <div class="row g-3 align-items-center">
+                        <div class="col-md-5">
+                            <div class="input-group">
+                                <span class="input-group-text bg-white"><i class="fas fa-search text-muted"></i></span>
+                                <input type="text" id="buscar-anexoa" class="form-control" placeholder="Buscar control por código (ej. 5.23) o palabra clave (nube, DLP, cifrado)...">
+                            </div>
+                        </div>
+                        <div class="col-md-5">
+                            <div class="btn-group flex-wrap" role="group">
+                                <button type="button" class="btn btn-sm btn-primary filtro-tema active" data-tema="ALL">Todos (93)</button>
+                                <button type="button" class="btn btn-sm btn-outline-primary filtro-tema" data-tema="A.5">A.5 Org (37)</button>
+                                <button type="button" class="btn btn-sm btn-outline-success filtro-tema" data-tema="A.6">A.6 Pers (8)</button>
+                                <button type="button" class="btn btn-sm btn-outline-warning filtro-tema" data-tema="A.7">A.7 Fís (14)</button>
+                                <button type="button" class="btn btn-sm btn-outline-danger filtro-tema" data-tema="A.8">A.8 Tec (34)</button>
+                            </div>
+                        </div>
+                        <div class="col-md-2 text-md-end">
+                            <div class="form-check form-switch d-inline-block">
+                                <input class="form-check-input" type="checkbox" id="solo-nuevos-2022">
+                                <label class="form-check-label small fw-bold text-warning" for="solo-nuevos-2022">Solo 11 nuevos</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-2 small text-muted">
+                        Mostrando <strong id="controles-visibles-count">93</strong> de 93 controles del Anexo A de ISO/IEC 27001:2022.
+                    </div>
+                </div>
+            </div>
+
+            {% for tema in anexo_a %}
+            <div class="card shadow-sm border-0 mb-4 seccion-tema" data-tema="{{ tema.tema_id }}">
+                <div class="card-header bg-{{ tema.color }} text-white d-flex justify-content-between align-items-center">
+                    <h5 class="mb-0"><i class="fas {{ tema.icono }} me-2"></i>{{ tema.nombre }}</h5>
+                    <span class="badge bg-light text-dark">{{ tema.cantidad }} controles</span>
+                </div>
+                <div class="list-group list-group-flush">
+                    {% for c in tema.controles %}
+                    <div class="list-group-item control-row {% if c.nuevo_2022 %}nuevo-2022{% endif %}"
+                         data-tema="{{ tema.tema_id }}"
+                         data-nuevo="{{ '1' if c.nuevo_2022 else '0' }}"
+                         data-search="{{ (c.codigo ~ ' ' ~ c.nombre ~ ' ' ~ c.descripcion)|lower }}">
+                        <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+                            <div>
+                                <span class="badge bg-{{ tema.color }} me-2">A.{{ c.codigo }}</span>
+                                <strong>{{ c.nombre }}</strong>
+                                {% if c.nuevo_2022 %}
+                                <span class="badge bg-warning text-dark ms-1"><i class="fas fa-sparkles"></i> Nuevo 2022</span>
+                                {% endif %}
+                            </div>
+                        </div>
+                        <p class="small text-muted mb-0 mt-1">{{ c.descripcion }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+        <!-- ================= PESTAÑA 3: 5 TALLERES PRÁCTICOS DEL SYLLABUS ================= -->
+        <div class="tab-pane fade" id="pane-talleres" role="tabpanel">
+            <div class="alert alert-info d-flex align-items-center justify-content-between flex-wrap gap-2">
+                <div>
+                    <i class="fas fa-info-circle me-2"></i>
+                    <strong>Talleres Oficiales del Syllabus I27001F™:</strong> Tu trabajo se guarda automáticamente en tu navegador y puedes desplegar el <em>Ejemplo de Solución Modelo</em> para autoevaluarte.
+                </div>
+                <button class="btn btn-sm btn-outline-dark" id="btn-reset-talleres"><i class="fas fa-eraser me-1"></i> Limpiar borradores</button>
+            </div>
+
+            <div class="accordion" id="accordionTalleres">
+                {% for t in talleres %}
+                <div class="accordion-item mb-3 border rounded shadow-sm overflow-hidden">
+                    <h2 class="accordion-header" id="heading-{{ t.id }}">
+                        <button class="accordion-button {% if not loop.first %}collapsed{% endif %} fw-bold" type="button" data-bs-toggle="collapse" data-bs-target="#collapse-{{ t.id }}">
+                            <span class="badge bg-primary me-2">Taller {{ t.numero }}</span>
+                            <span>{{ t.titulo }}</span>
+                            <span class="badge bg-light text-secondary border ms-auto me-3">{{ t.modulo_ref }} · {{ t.duracion }}</span>
+                        </button>
+                    </h2>
+                    <div id="collapse-{{ t.id }}" class="accordion-collapse collapse {% if loop.first %}show{% endif %}" data-bs-parent="#accordionTalleres">
+                        <div class="accordion-body bg-white">
+                            <p class="mb-2"><strong>Objetivo:</strong> {{ t.objetivo }}</p>
+                            <div class="p-3 bg-light rounded border mb-3 small">
+                                <strong><i class="fas fa-briefcase me-1 text-primary"></i> Escenario sugerido:</strong> {{ t.escenario }}
+                            </div>
+
+                            {% if t.tipo == 'foda' %}
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold text-success">Fortalezas (Interno +)</label>
+                                    <textarea class="form-control form-control-sm taller-input" rows="4" data-key="foda_f" placeholder="Ej. Apoyo de la alta dirección, infraestructura cloud moderna..."></textarea>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold text-danger">Debilidades (Interno -)</label>
+                                    <textarea class="form-control form-control-sm taller-input" rows="4" data-key="foda_d" placeholder="Ej. Falta de inventario de activos, poca concienciación..."></textarea>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold text-primary">Oportunidades (Externo +)</label>
+                                    <textarea class="form-control form-control-sm taller-input" rows="4" data-key="foda_o" placeholder="Ej. Certificación ISO 27001 para ganar nuevos mercados..."></textarea>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold text-warning">Amenazas (Externo -)</label>
+                                    <textarea class="form-control form-control-sm taller-input" rows="4" data-key="foda_a" placeholder="Ej. Ataques ransomware, multas por protección de datos..."></textarea>
+                                </div>
+                            </div>
+                            <button class="btn btn-sm btn-outline-success" type="button" data-bs-toggle="collapse" data-bs-target="#sol-{{ t.id }}">
+                                <i class="fas fa-lightbulb me-1"></i> Ver Ejemplo de Solución Modelo
+                            </button>
+                            <div class="collapse mt-3" id="sol-{{ t.id }}">
+                                <div class="row g-2 small">
+                                    <div class="col-md-6"><div class="p-2 border border-success rounded"><strong>Fortalezas:</strong><ul class="mb-0">{% for i in t.ejemplo_solucion.fortalezas %}<li>{{ i }}</li>{% endfor %}</ul></div></div>
+                                    <div class="col-md-6"><div class="p-2 border border-danger rounded"><strong>Debilidades:</strong><ul class="mb-0">{% for i in t.ejemplo_solucion.debilidades %}<li>{{ i }}</li>{% endfor %}</ul></div></div>
+                                    <div class="col-md-6"><div class="p-2 border border-primary rounded"><strong>Oportunidades:</strong><ul class="mb-0">{% for i in t.ejemplo_solucion.oportunidades %}<li>{{ i }}</li>{% endfor %}</ul></div></div>
+                                    <div class="col-md-6"><div class="p-2 border border-warning rounded"><strong>Amenazas:</strong><ul class="mb-0">{% for i in t.ejemplo_solucion.amenazas %}<li>{{ i }}</li>{% endfor %}</ul></div></div>
+                                </div>
+                            </div>
+
+                            {% elif t.tipo == 'alcance' %}
+                            <div class="row g-3 mb-3">
+                                <div class="col-12">
+                                    <label class="form-label fw-bold">Declaración del Alcance del SGSI</label>
+                                    <textarea class="form-control form-control-sm taller-input" rows="2" data-key="alcance_decl" placeholder="Procesos, productos o servicios cubiertos por el SGSI..."></textarea>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold">Límites Físicos / Geográficos</label>
+                                    <input type="text" class="form-control form-control-sm taller-input" data-key="alcance_fis" placeholder="Sedes, data centers, trabajo remoto...">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold">Límites Organizacionales (Áreas/Roles)</label>
+                                    <input type="text" class="form-control form-control-sm taller-input" data-key="alcance_org" placeholder="TI, Seguridad, Operaciones, RRHH...">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold">Límites Tecnológicos e Interfaces Externas</label>
+                                    <input type="text" class="form-control form-control-sm taller-input" data-key="alcance_tec" placeholder="Sistemas, nube, proveedores externos...">
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold">Exclusiones y Justificación</label>
+                                    <input type="text" class="form-control form-control-sm taller-input" data-key="alcance_exc" placeholder="Si aplica, qué queda fuera y por qué no afecta el núcleo...">
+                                </div>
+                            </div>
+                            <button class="btn btn-sm btn-outline-success" type="button" data-bs-toggle="collapse" data-bs-target="#sol-{{ t.id }}">
+                                <i class="fas fa-lightbulb me-1"></i> Ver Ejemplo de Solución Modelo
+                            </button>
+                            <div class="collapse mt-3" id="sol-{{ t.id }}">
+                                <div class="p-3 bg-light border border-success rounded small">
+                                    <p class="mb-1"><strong>Declaración:</strong> {{ t.ejemplo_solucion.declaracion }}</p>
+                                    <p class="mb-1"><strong>Físicos:</strong> {{ t.ejemplo_solucion.limites_fisicos }}</p>
+                                    <p class="mb-1"><strong>Organizacionales:</strong> {{ t.ejemplo_solucion.limites_org }}</p>
+                                    <p class="mb-1"><strong>Tecnológicos:</strong> {{ t.ejemplo_solucion.limites_tec }}</p>
+                                    <p class="mb-1"><strong>Interfaces:</strong> {{ t.ejemplo_solucion.interfaces }}</p>
+                                    <p class="mb-0"><strong>Exclusiones:</strong> {{ t.ejemplo_solucion.exclusiones }}</p>
+                                </div>
+                            </div>
+
+                            {% elif t.tipo == 'soa' %}
+                            <div class="table-responsive mb-3">
+                                <table class="table table-bordered table-sm align-middle">
+                                    <thead class="table-primary">
+                                        <tr>
+                                            <th style="width: 34%;">Control del Anexo A (ISO 27001:2022)</th>
+                                            <th style="width: 13%;">Aplicable</th>
+                                            <th style="width: 15%;">Implementado</th>
+                                            <th>Justificación de inclusión / exclusión</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for idx in range(1, 6) %}
+                                        <tr>
+                                            <td>
+                                                <select class="form-select form-select-sm taller-input" data-key="soa_ctrl_{{ idx }}">
+                                                    <option value="">-- Seleccione control #{{ idx }} --</option>
+                                                    {% for cp in controles_planos %}
+                                                    <option value="A.{{ cp.codigo }} {{ cp.nombre }}">A.{{ cp.codigo }} — {{ cp.nombre }}</option>
+                                                    {% endfor %}
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <select class="form-select form-select-sm taller-input" data-key="soa_apl_{{ idx }}">
+                                                    <option value="SI">SÍ</option>
+                                                    <option value="NO">NO</option>
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <select class="form-select form-select-sm taller-input" data-key="soa_imp_{{ idx }}">
+                                                    <option value="SI">Sí</option>
+                                                    <option value="En proceso">En proceso</option>
+                                                    <option value="NO">No</option>
+                                                    <option value="N/A">N/A</option>
+                                                </select>
+                                            </td>
+                                            <td>
+                                                <input type="text" class="form-control form-control-sm taller-input" data-key="soa_just_{{ idx }}" placeholder="Ej. Tratamiento de riesgo / Requisito legal / No aplica porque...">
+                                            </td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                            <button class="btn btn-sm btn-outline-success" type="button" data-bs-toggle="collapse" data-bs-target="#sol-{{ t.id }}">
+                                <i class="fas fa-lightbulb me-1"></i> Ver Ejemplo de SoA Modelo (5 Controles)
+                            </button>
+                            <div class="collapse mt-3" id="sol-{{ t.id }}">
+                                <div class="table-responsive">
+                                    <table class="table table-sm table-striped table-bordered small mb-0">
+                                        <thead class="table-success"><tr><th>Control</th><th>Aplicable</th><th>Implementado</th><th>Justificación</th></tr></thead>
+                                        <tbody>
+                                            {% for row in t.ejemplo_solucion %}
+                                            <tr><td><strong>{{ row.control }}</strong></td><td>{{ row.aplicable }}</td><td>{{ row.implementado }}</td><td>{{ row.justificacion }}</td></tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            {% elif t.tipo == 'objetivos' %}
+                            <div class="row g-2 mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-bold small">Objetivo de Seguridad de la Información (Qué se logrará)</label>
+                                    <input type="text" class="form-control form-control-sm taller-input" data-key="obj_1_desc" placeholder="Ej. Reducir incidentes por phishing en un 80%">
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label fw-bold small">Indicador / Métrica</label>
+                                    <input type="text" class="form-control form-control-sm taller-input" data-key="obj_1_ind" placeholder="Ej. % clics en simulacro">
+                                </div>
+                                <div class="col-md-3">
+                                    <label class="form-label fw-bold small">Meta y Umbrales</label>
+                                    <input type="text" class="form-control form-control-sm taller-input" data-key="obj_1_meta" placeholder="Ej. ≤ 5% mensual">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label fw-bold small">Recursos requeridos</label>
+                                    <input type="text" class="form-control form-control-sm taller-input" data-key="obj_1_rec" placeholder="Ej. Presupuesto, LMS, SIEM">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label fw-bold small">Responsable</label>
+                                    <input type="text" class="form-control form-control-sm taller-input" data-key="obj_1_resp" placeholder="Ej. CISO / Jefe SOC">
+                                </div>
+                                <div class="col-md-4">
+                                    <label class="form-label fw-bold small">Plazo / Periodicidad de evaluación</label>
+                                    <input type="text" class="form-control form-control-sm taller-input" data-key="obj_1_plazo" placeholder="Ej. Mensual / Dic 2026">
+                                </div>
+                            </div>
+                            <button class="btn btn-sm btn-outline-success" type="button" data-bs-toggle="collapse" data-bs-target="#sol-{{ t.id }}">
+                                <i class="fas fa-lightbulb me-1"></i> Ver Ejemplo de Objetivos Modelo (Cláusula 6.2)
+                            </button>
+                            <div class="collapse mt-3" id="sol-{{ t.id }}">
+                                <div class="table-responsive">
+                                    <table class="table table-sm table-bordered small mb-0">
+                                        <thead class="table-success"><tr><th>Objetivo</th><th>Indicador</th><th>Meta / Umbrales</th><th>Recursos</th><th>Responsable</th><th>Plazo</th></tr></thead>
+                                        <tbody>
+                                            {% for o in t.ejemplo_solucion %}
+                                            <tr><td><strong>{{ o.objetivo }}</strong></td><td>{{ o.indicador }}</td><td>{{ o.meta }}<br><span class="text-muted">{{ o.umbrales }}</span></td><td>{{ o.recursos }}</td><td>{{ o.responsable }}</td><td>{{ o.plazo }}</td></tr>
+                                            {% endfor %}
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            {% elif t.tipo == 'glosario' %}
+                            <div class="text-center py-3">
+                                <p class="mb-3">Practica activamente los <strong>90 términos clave</strong> de la serie ISO 27000 en la pestaña de Glosario con el modo interactivo de Flashcards.</p>
+                                <button type="button" class="btn btn-primary" onclick="document.getElementById('tab-glosario').click();">
+                                    <i class="fas fa-clone me-1"></i> Abrir Glosario y Modo Flashcards (90 Términos)
+                                </button>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- ================= PESTAÑA 4: GLOSARIO (90 TÉRMINOS + FLASHCARDS) ================= -->
+        <div class="tab-pane fade" id="pane-glosario" role="tabpanel">
+            <!-- Modo Flashcards Interactivo -->
+            <div class="card shadow-sm border-primary mb-4">
+                <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center flex-wrap gap-2">
+                    <h6 class="mb-0"><i class="fas fa-clone me-2"></i>Taller Interactivo: Flashcards de los 90 Términos (Anexo 1)</h6>
+                    <span class="badge bg-light text-primary" id="fc-counter">1 / {{ glosario|length }}</span>
+                </div>
+                <div class="card-body">
+                    <div class="flashcard-box p-4 d-flex flex-column justify-content-center align-items-center text-center bg-light" id="flashcard-card" title="Haz clic para ver la definición">
+                        <span class="badge bg-secondary mb-2" id="fc-cat">Categoría</span>
+                        <h3 class="fw-bold text-primary mb-1" id="fc-term">Término</h3>
+                        <small class="text-muted fst-italic mb-3" id="fc-en">(English)</small>
+                        <div id="fc-def" class="alert alert-info mb-0 d-none" style="max-width: 720px;"></div>
+                        <small class="text-muted mt-3" id="fc-hint"><i class="fas fa-hand-pointer me-1"></i> Haz clic en la tarjeta para revelar/ocultar la definición</small>
+                    </div>
+                    <div class="d-flex justify-content-between align-items-center mt-3 flex-wrap gap-2">
+                        <button class="btn btn-outline-secondary btn-sm" id="fc-prev"><i class="fas fa-chevron-left"></i> Anterior</button>
+                        <div class="d-flex gap-2">
+                            <button class="btn btn-outline-primary btn-sm" id="fc-toggle"><i class="fas fa-eye"></i> Mostrar / Ocultar Definición</button>
+                            <button class="btn btn-outline-warning btn-sm" id="fc-random"><i class="fas fa-random"></i> Aleatorio</button>
+                        </div>
+                        <button class="btn btn-outline-secondary btn-sm" id="fc-next">Siguiente <i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Buscador y Lista Completa de 90 Términos -->
+            <div class="card shadow-sm border-0">
+                <div class="card-body">
+                    <div class="row g-2 mb-3">
+                        <div class="col-md-7">
+                            <div class="input-group">
+                                <span class="input-group-text bg-white"><i class="fas fa-search text-muted"></i></span>
+                                <input type="text" id="buscar-glosario" class="form-control" placeholder="Buscar entre los 90 términos (español, inglés o definición)...">
+                            </div>
+                        </div>
+                        <div class="col-md-5">
+                            <select id="filtro-cat-glosario" class="form-select">
+                                <option value="ALL">Todas las categorías (90 términos)</option>
+                                {% for cat in categorias_glosario %}
+                                <option value="{{ cat }}">{{ cat }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+                    <div class="small text-muted mb-2">Mostrando <strong id="glosario-count">{{ glosario|length }}</strong> términos del Suplemento N°1.</div>
+                    <div class="table-responsive">
+                        <table class="table table-hover table-sm align-middle">
+                            <thead class="table-light">
+                                <tr>
+                                    <th style="width: 5%;">#</th>
+                                    <th style="width: 24%;">Término</th>
+                                    <th style="width: 18%;">Inglés</th>
+                                    <th style="width: 12%;">Categoría</th>
+                                    <th>Definición</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabla-glosario-body">
+                                {% for g in glosario %}
+                                <tr class="glosario-row"
+                                    data-cat="{{ g.categoria }}"
+                                    data-search="{{ (g.termino ~ ' ' ~ g.ingles ~ ' ' ~ g.definicion ~ ' ' ~ g.categoria)|lower }}">
+                                    <td class="text-muted">{{ g.id }}</td>
+                                    <td><strong class="text-primary">{{ g.termino }}</strong></td>
+                                    <td class="text-muted fst-italic small">{{ g.ingles }}</td>
+                                    <td><span class="badge bg-light text-dark border">{{ g.categoria }}</span></td>
+                                    <td class="small">{{ g.definicion }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    // 1. Progreso de Módulos (localStorage)
+    const PROGRESS_KEY = 'iso27001_foundation_progress_v1';
+    let progress = JSON.parse(localStorage.getItem(PROGRESS_KEY) || '{}');
+    const checks = document.querySelectorAll('.modulo-check');
+
+    function renderProgress() {
+        let done = 0;
+        checks.forEach(chk => {
+            const id = chk.dataset.moduloId;
+            chk.checked = !!progress[id];
+            if (chk.checked) done++;
+        });
+        const total = checks.length || 1;
+        const pct = Math.round((done / total) * 100);
+        document.getElementById('foundation-progress-count').textContent = `${done} / ${total}`;
+        const bar = document.getElementById('foundation-progress-bar');
+        bar.style.width = `${pct}%`;
+        bar.textContent = `${pct}%`;
+    }
+
+    checks.forEach(chk => {
+        chk.addEventListener('change', () => {
+            progress[chk.dataset.moduloId] = chk.checked;
+            localStorage.setItem(PROGRESS_KEY, JSON.stringify(progress));
+            renderProgress();
+        });
+    });
+    renderProgress();
+
+    // 2. Filtro y Búsqueda del Anexo A (93 Controles)
+    const buscarAnexo = document.getElementById('buscar-anexoa');
+    const soloNuevos = document.getElementById('solo-nuevos-2022');
+    const btnsTema = document.querySelectorAll('.filtro-tema');
+    let temaActivo = 'ALL';
+
+    function filtrarAnexoA() {
+        const q = (buscarAnexo.value || '').trim().toLowerCase();
+        const onlyNew = soloNuevos.checked;
+        let visibles = 0;
+
+        document.querySelectorAll('.control-row').forEach(row => {
+            const okTema = (temaActivo === 'ALL' || row.dataset.tema === temaActivo);
+            const okNuevo = (!onlyNew || row.dataset.nuevo === '1');
+            const okText = (!q || row.dataset.search.includes(q));
+            const show = okTema && okNuevo && okText;
+            row.classList.toggle('d-none', !show);
+            if (show) visibles++;
+        });
+
+        document.querySelectorAll('.seccion-tema').forEach(sec => {
+            const anyVisible = sec.querySelectorAll('.control-row:not(.d-none)').length > 0;
+            sec.classList.toggle('d-none', !anyVisible);
+        });
+
+        document.getElementById('controles-visibles-count').textContent = visibles;
+    }
+
+    btnsTema.forEach(btn => {
+        btn.addEventListener('click', () => {
+            btnsTema.forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            temaActivo = btn.dataset.tema;
+            filtrarAnexoA();
+        });
+    });
+    buscarAnexo.addEventListener('input', filtrarAnexoA);
+    soloNuevos.addEventListener('change', filtrarAnexoA);
+
+    // 3. Talleres Prácticos (autoguardado en localStorage)
+    const TALLER_KEY = 'iso27001_foundation_talleres_v1';
+    let tallerData = JSON.parse(localStorage.getItem(TALLER_KEY) || '{}');
+    const tallerInputs = document.querySelectorAll('.taller-input');
+
+    tallerInputs.forEach(el => {
+        const k = el.dataset.key;
+        if (tallerData[k] !== undefined) el.value = tallerData[k];
+        const save = () => {
+            tallerData[k] = el.value;
+            localStorage.setItem(TALLER_KEY, JSON.stringify(tallerData));
+        };
+        el.addEventListener('input', save);
+        el.addEventListener('change', save);
+    });
+
+    document.getElementById('btn-reset-talleres').addEventListener('click', () => {
+        if (confirm('¿Deseas limpiar todos tus borradores de los talleres prácticos?')) {
+            tallerData = {};
+            localStorage.removeItem(TALLER_KEY);
+            tallerInputs.forEach(el => {
+                el.value = el.tagName === 'SELECT' ? el.options[0].value : '';
+            });
+        }
+    });
+
+    // 4. Glosario (90 Términos) + Flashcards
+    const GLOSARIO = {{ glosario | tojson | safe }};
+    let fcIndex = 0;
+
+    const fcCard = document.getElementById('flashcard-card');
+    const fcCat = document.getElementById('fc-cat');
+    const fcTerm = document.getElementById('fc-term');
+    const fcEn = document.getElementById('fc-en');
+    const fcDef = document.getElementById('fc-def');
+    const fcCounter = document.getElementById('fc-counter');
+
+    function renderFlashcard() {
+        const item = GLOSARIO[fcIndex];
+        fcCat.textContent = item.categoria;
+        fcTerm.textContent = item.termino;
+        fcEn.textContent = `(${item.ingles})`;
+        fcDef.textContent = item.definicion;
+        fcDef.classList.add('d-none');
+        fcCounter.textContent = `${fcIndex + 1} / ${GLOSARIO.length}`;
+    }
+
+    function toggleDef() {
+        fcDef.classList.toggle('d-none');
+    }
+
+    fcCard.addEventListener('click', toggleDef);
+    document.getElementById('fc-toggle').addEventListener('click', toggleDef);
+    document.getElementById('fc-prev').addEventListener('click', () => {
+        fcIndex = (fcIndex - 1 + GLOSARIO.length) % GLOSARIO.length;
+        renderFlashcard();
+    });
+    document.getElementById('fc-next').addEventListener('click', () => {
+        fcIndex = (fcIndex + 1) % GLOSARIO.length;
+        renderFlashcard();
+    });
+    document.getElementById('fc-random').addEventListener('click', () => {
+        fcIndex = Math.floor(Math.random() * GLOSARIO.length);
+        renderFlashcard();
+    });
+    renderFlashcard();
+
+    const buscarGlosario = document.getElementById('buscar-glosario');
+    const filtroCat = document.getElementById('filtro-cat-glosario');
+
+    function filtrarGlosario() {
+        const q = (buscarGlosario.value || '').trim().toLowerCase();
+        const cat = filtroCat.value;
+        let count = 0;
+        document.querySelectorAll('.glosario-row').forEach(row => {
+            const okCat = (cat === 'ALL' || row.dataset.cat === cat);
+            const okText = (!q || row.dataset.search.includes(q));
+            const show = okCat && okText;
+            row.classList.toggle('d-none', !show);
+            if (show) count++;
+        });
+        document.getElementById('glosario-count').textContent = count;
+    }
+
+    buscarGlosario.addEventListener('input', filtrarGlosario);
+    filtroCat.addEventListener('change', filtrarGlosario);
+
+    // Soporte de hash para abrir pestaña directamente (ej. #diapositivas, #talleres, #glosario, #anexoa)
+    if (window.location.hash === '#diapositivas') document.getElementById('tab-diapositivas').click();
+    if (window.location.hash === '#talleres') document.getElementById('tab-talleres').click();
+    if (window.location.hash === '#glosario') document.getElementById('tab-glosario').click();
+    if (window.location.hash === '#anexoa') document.getElementById('tab-anexoa').click();
+});
+</script>
+{% endblock %}

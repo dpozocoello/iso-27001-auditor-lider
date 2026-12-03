@@ -1,0 +1,340 @@
+{% extends "base.html" %}
+
+{% block extra_css %}
+<style>
+    #timer {
+        font-size: 2rem;
+        font-weight: bold;
+    }
+
+    #timer.warning {
+        color: #ff9800;
+    }
+
+    #timer.danger {
+        color: #f44336;
+    }
+
+    .pregunta-card {
+        min-height: 400px;
+    }
+
+    .opcion-radio {
+        cursor: pointer;
+        padding: 15px;
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        margin-bottom: 10px;
+        transition: all 0.2s;
+    }
+
+    .opcion-radio:hover {
+        background-color: #f5f5f5;
+        border-color: #1976d2;
+    }
+
+    .opcion-radio input[type="radio"]:checked~label {
+        font-weight: bold;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container-fluid my-4">
+    <div class="row mb-3">
+        <div class="col-md-6">
+            <h4 class="mb-0">
+                <i class="fas fa-clipboard-list"></i> Evaluación #{{ evaluacion.id_evaluacion }}
+                {% if evaluacion.es_foundation %}
+                <span class="badge bg-info text-dark fs-6 ms-2">Foundation I27001F™</span>
+                {% else %}
+                <span class="badge bg-primary fs-6 ms-2">Auditor Líder</span>
+                {% endif %}
+            </h4>
+        </div>
+        <div class="col-md-6 text-end">
+            <div id="timer" data-tiempo="{{ tiempo_restante }}">
+                <i class="fas fa-clock"></i> <span id="timer-display">--:--:--</span>
+            </div>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-lg-9">
+            <div class="card shadow pregunta-card">
+                <div class="card-header bg-primary text-white">
+                    <div class="row align-items-center">
+                        <div class="col">
+                            <strong>Pregunta <span id="numero-pregunta">1</span> de {{ preguntas|length }}</strong>
+                        </div>
+                        <div class="col-auto" id="dominio-display"></div>
+                    </div>
+                </div>
+                <div class="card-body p-4" id="pregunta-container">
+                    <p class="text-center text-muted">Cargando pregunta...</p>
+                </div>
+                <div class="card-footer">
+                    <div class="row">
+                        <div class="col">
+                            <button id="btn-anterior" class="btn btn-secondary" disabled>
+                                <i class="fas fa-chevron-left"></i> Anterior
+                            </button>
+                        </div>
+                        <div class="col text-center">
+                            <button type="button" class="btn btn-outline-primary" data-bs-toggle="modal"
+                                data-bs-target="#mapaModal">
+                                <i class="fas fa-th"></i> Mapa
+                            </button>
+                        </div>
+                        <div class="col text-end">
+                            <button id="btn-siguiente" class="btn btn-primary">
+                                Siguiente <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-3">
+                <button type="button" class="btn btn-success btn-lg" data-bs-toggle="modal"
+                    data-bs-target="#finalizarModal">
+                    <i class="fas fa-flag-checkered"></i> Finalizar Evaluación
+                </button>
+            </div>
+        </div>
+
+        <div class="col-lg-3">
+            <div class="card shadow">
+                <div class="card-header bg-secondary text-white">
+                    <strong><i class="fas fa-chart-pie"></i> Progreso</strong>
+                </div>
+                <div class="card-body">
+                    <div class="mb-3">
+                        <small class="text-muted">Respondidas</small>
+                        <h4 id="count-respondidas">0</h4>
+                    </div>
+                    <div class="progress" style="height: 25px;">
+                        <div id="progress-bar" class="progress-bar bg-success" role="progressbar" style="width: 0%">0%
+                        </div>
+                    </div>
+                    <div class="mt-3 text-center">
+                        <small id="progreso-texto" class="text-muted">0 de {{ preguntas|length }}</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="mapaModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title"><i class="fas fa-th"></i> Mapa de Preguntas</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+            </div>
+            <div class="modal-body">
+                <div class="row" id="mapa-preguntas"></div>
+                <div class="mt-3">
+                    <span class="badge bg-success">Respondida</span>
+                    <span class="badge bg-secondary ms-2">Sin responder</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="finalizarModal" tabindex="-1">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header bg-warning">
+                <h5 class="modal-title"><i class="fas fa-exclamation-triangle"></i> Confirmar</h5>
+            </div>
+            <div class="modal-body">
+                <p>¿Finalizar la evaluación?</p>
+                <p class="text-muted">No podrás modificar tus respuestas.</p>
+                <p><strong>Progreso: <span id="modal-progreso"></span></strong></p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+                <a href="{{ url_for('evaluacion.finalizar', id=evaluacion.id_evaluacion) }}" class="btn btn-success">
+                    Sí, Finalizar
+                </a>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% block extra_js %}
+<script>
+    console.log('Iniciando script de evaluación...');
+
+    // Datos
+    var PREGUNTAS = {{ preguntas| tojson | safe }};
+    var EVAL_ID = {{ evaluacion.id_evaluacion }};
+    var preguntaActual = {{ pregunta_actual }} - 1;
+
+    console.log('Total preguntas:', PREGUNTAS.length);
+    console.log('Eval ID:', EVAL_ID);
+
+    // Cargar pregunta
+    function cargarPregunta(index) {
+        console.log('Cargando pregunta', index + 1);
+        if (!PREGUNTAS || PREGUNTAS.length === 0) {
+            document.getElementById('pregunta-container').innerHTML = '<p class="text-danger">Error: No hay preguntas disponibles</p>';
+            return;
+        }
+
+        var p = PREGUNTAS[index];
+        var html = '<h5 class="mb-4">' + p.pregunta + '</h5><div class="opciones">';
+
+        ['a', 'b', 'c', 'd'].forEach(function (opt) {
+            var checked = p.respuesta_usuario == opt.toUpperCase() ? 'checked' : '';
+            html += '<div class="opcion-radio">';
+            html += '<input type="radio" name="respuesta" id="opt_' + opt + '" value="' + opt.toUpperCase() + '" class="form-check-input me-2" ' + checked + '>';
+            html += '<label for="opt_' + opt + '" class="form-check-label w-100" style="cursor:pointer">';
+            html += '<strong>' + opt.toUpperCase() + ')</strong> ' + p['opcion_' + opt];
+            html += '</label></div>';
+        });
+        html += '</div>';
+
+        document.getElementById('pregunta-container').innerHTML = html;
+        document.getElementById('numero-pregunta').textContent = index + 1;
+        document.getElementById('dominio-display').innerHTML = '<span class="badge bg-light text-dark">' + p.dominio + '</span>';
+
+        // Event listeners
+        document.querySelectorAll('input[name="respuesta"]').forEach(function (input) {
+            input.addEventListener('change', function () {
+                guardarRespuesta(p.id_pregunta, this.value);
+            });
+        });
+
+        document.getElementById('btn-anterior').disabled = (index === 0);
+        document.getElementById('btn-siguiente').textContent = (index === PREGUNTAS.length - 1) ? 'Última' : 'Siguiente';
+
+        preguntaActual = index;
+        actualizarProgreso();
+    }
+
+    // Guardar respuesta
+    function guardarRespuesta(idPregunta, respuesta) {
+        console.log('Guardando respuesta:', idPregunta, respuesta);
+
+        fetch('/evaluacion/api/' + EVAL_ID + '/respuesta', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id_pregunta: idPregunta, respuesta: respuesta })
+        })
+            .then(response => response.json())
+            .then(data => {
+                console.log('Respuesta guardada:', data);
+                var p = PREGUNTAS.find(x => x.id_pregunta === idPregunta);
+                if (p) p.respuesta_usuario = respuesta;
+                actualizarProgreso();
+                actualizarMapa();
+            })
+            .catch(error => console.error('Error:', error));
+    }
+
+    // Actualizar progreso
+    function actualizarProgreso() {
+        var respondidas = PREGUNTAS.filter(p => p.respuesta_usuario).length;
+        var total = PREGUNTAS.length;
+        var pct = Math.round((respondidas / total) * 100);
+
+        document.getElementById('count-respondidas').textContent = respondidas;
+        document.getElementById('progress-bar').style.width = pct + '%';
+        document.getElementById('progress-bar').textContent = pct + '%';
+        document.getElementById('progreso-texto').textContent = respondidas + ' de ' + total + ' preguntas';
+        document.getElementById('modal-progreso').textContent = respondidas + '/' + total + ' preguntas respondidas';
+    }
+
+    // Actualizar mapa
+    function actualizarMapa() {
+        var html = '';
+        PREGUNTAS.forEach(function (p, i) {
+            var btnClass = p.respuesta_usuario ? 'btn-success' : 'btn-secondary';
+            html += '<div class="col-2 mb-2">';
+            html += '<button class="btn btn-sm w-100 ' + btnClass + '" onclick="irAPregunta(' + i + ')">' + (i + 1) + '</button>';
+            html += '</div>';
+        });
+        document.getElementById('mapa-preguntas').innerHTML = html;
+    }
+
+    // Ir a pregunta
+    function irAPregunta(index) {
+        cargarPregunta(index);
+        bootstrap.Modal.getInstance(document.getElementById('mapaModal')).hide();
+    }
+
+    // Timer
+    var tiempoRestante = parseInt(document.getElementById('timer').getAttribute('data-tiempo'));
+    console.log('Tiempo inicial:', tiempoRestante);
+
+    function actualizarTimer() {
+        if (tiempoRestante <= 0) {
+            alert('¡Tiempo agotado!');
+            window.location.href = '/evaluacion/' + EVAL_ID + '/finalizar';
+            return;
+        }
+
+        var h = Math.floor(tiempoRestante / 3600);
+        var m = Math.floor((tiempoRestante % 3600) / 60);
+        var s = tiempoRestante % 60;
+
+        document.getElementById('timer-display').textContent =
+            String(h).padStart(2, '0') + ':' + String(m).padStart(2, '0') + ':' + String(s).padStart(2, '0');
+
+        var timer = document.getElementById('timer');
+        if (tiempoRestante < 1800) timer.className = 'danger';
+        else if (tiempoRestante < 3600) timer.className = 'warning';
+
+        tiempoRestante--;
+    }
+
+    // Inicialización
+    document.addEventListener('DOMContentLoaded', function () {
+        console.log('DOM cargado, iniciando...');
+
+        if (!PREGUNTAS || PREGUNTAS.length === 0) {
+            alert('Error: No hay preguntas disponibles. Por favor contacta al administrador.');
+            return;
+        }
+
+        cargarPregunta(preguntaActual);
+        actualizarMapa();
+        setInterval(actualizarTimer, 1000);
+        actualizarTimer();
+
+        document.getElementById('btn-anterior').addEventListener('click', function () {
+            if (preguntaActual > 0) cargarPregunta(preguntaActual - 1);
+        });
+
+        document.getElementById('btn-siguiente').addEventListener('click', function () {
+            // "Validación en background" (sin bloquear al usuario)
+            var p = PREGUNTAS[preguntaActual];
+            if (!p.respuesta_usuario) {
+                console.log('Pregunta ' + (preguntaActual + 1) + ' no respondida aún.');
+                // No mostramos alert() para no interrumpir el flujo
+            }
+            
+            if (preguntaActual < PREGUNTAS.length - 1) cargarPregunta(preguntaActual + 1);
+        });
+
+        // Validar antes de finalizar (sin bloqueo total, solo advertencia en consola o permitir)
+        var btnFinalizar = document.querySelector('button[data-bs-target="#finalizarModal"]');
+        if (btnFinalizar) {
+            btnFinalizar.addEventListener('click', function(e) {
+                var respondidas = PREGUNTAS.filter(p => p.respuesta_usuario).length;
+                if (respondidas < PREGUNTAS.length) {
+                   console.log('Faltan preguntas por responder: ' + (PREGUNTAS.length - respondidas));
+                   // Permitimos continuar hacia el modal
+                }
+            });
+        }
+
+        console.log('Inicialización completa');
+    });
+</script>
+{% endblock %}
+{% endblock %}
